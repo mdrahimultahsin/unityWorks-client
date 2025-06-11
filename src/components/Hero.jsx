@@ -30,19 +30,19 @@ const ImprovedThemedHero = () => {
       <div className="relative h-full flex items-center">
         {/* Enhanced Curved Overlay with Clip Path */}
         <div
-  className="absolute left-0 top-0 h-full w-full md:w-[60%] lg:w-[50%] bg-gradient-to-br from-primary/90 via-primary/80 to-primary/60 shadow-xl transition-all duration-1000 ease-in-out"
-  style={{
-    clipPath: "polygon(0 0, 90% 0, 75% 100%, 0% 100%)",
-    backdropFilter: "blur(4px)",
-  }}
->
+          className="absolute left-0 top-0 h-full w-full md:w-[60%] lg:w-[50%] bg-gradient-to-br from-primary/90 via-primary/80 to-primary/60 shadow-xl transition-all duration-1000 ease-in-out"
+          style={{
+            clipPath: "polygon(0 0, 90% 0, 75% 100%, 0% 100%)",
+            backdropFilter: "blur(4px)",
+          }}
+        >
           {/* Subtle Pattern Overlay */}
           <div className="absolute inset-0 opacity-10">
             <div className="absolute inset-0 bg-gradient-to-br from-transparent via-white/5 to-transparent" />
           </div>
 
-          <div className="relative h-full flex items-center justify-start pl-8 md:pl-16 lg:pl-20">
-            <div className="text-primary-content space-y-8 max-w-lg">
+          <div className="relative h-full flex items-center justify-start pl-8 md:pl-16 lg:pl-20 ">
+            <div className="text-primary-content space-y-5 max-w-lg">
               {/* Enhanced Badge */}
               <div
                 className={`inline-flex items-center gap-3 bg-white/15 backdrop-blur-md rounded-full px-5 py-3 text-sm font-medium border border-white/20 shadow-lg transition-all duration-700 delay-300 hover:bg-white/20 hover:scale-105 `}
@@ -58,46 +58,26 @@ const ImprovedThemedHero = () => {
               {/* Enhanced Main Heading */}
               <div className={`transition-all duration-700 delay-500 `}>
                 <h1 className="text-4xl md:text-5xl lg:text-6xl font-black leading-tight text-base-content mb-4">
-  Join Hands for a{" "}
-  <span className="relative">
-    <span className="text-accent drop-shadow-lg">Better Tomorrow</span>
-    <div className="absolute -bottom-2 left-0 w-full h-1 bg-accent/50 rounded-full animate-pulse" />
-  </span>
-</h1>
+                  Join Hands for a{" "}
+                  <span className="relative">
+                    <span className="text-accent drop-shadow-lg">
+                      Better Tomorrow
+                    </span>
+                    <div className="absolute -bottom-2 left-0 w-full h-1 bg-accent/50 rounded-full animate-pulse" />
+                  </span>
+                </h1>
               </div>
 
               {/* Enhanced Description */}
               <p
-                className={`text-lg md:text-xl leading-relaxed text-white/95 transition-all duration-700 delay-700 `}
+                className={`text-lg md:text-xl leading-relaxed text-base-200 transition-all duration-700 delay-700 `}
               >
-                Discover, create, and take part in social development events
-                that uplift your community — from road cleanups to tree
-                plantations.
+                Join hands with your local community to create real impact. From
+                road cleanups to tree plantations — discover, create, and
+                participate in social events that matter.
               </p>
 
-              {/* Enhanced Stats with Animation */}
-              <div
-                className={`flex gap-8 py-6 transition-all duration-700 delay-900`}
-              >
-                <div className="text-center group hover:scale-110 transition-transform duration-300">
-                  <div className="text-3xl font-bold text-accent">50+</div>
-                  <div className="text-sm text-white/80 flex items-center gap-1 justify-center">
-                    <FaCalendarAlt className="text-xs" />
-                    Events
-                  </div>
-                </div>
-                <div className="text-center group hover:scale-110 transition-transform duration-300">
-                  <div className="text-3xl font-bold text-accent">500+</div>
-                  <div className="text-sm text-white/80 flex items-center gap-1 justify-center">
-                    <FaUsers className="text-xs" />
-                    Volunteers
-                  </div>
-                </div>
-                <div className="text-center group hover:scale-110 transition-transform duration-300">
-                  <div className="text-3xl font-bold text-accent">50+</div>
-                  <div className="text-sm text-white/80">Cities</div>
-                </div>
-              </div>
+              
 
               {/* Enhanced Action Button */}
               <div className={`pt-0 transition-all duration-700 delay-1100 `}>
