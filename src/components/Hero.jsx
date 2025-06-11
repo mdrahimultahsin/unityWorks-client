@@ -8,7 +8,7 @@ import {
   FaUsers,
   FaCalendarAlt,
 } from "react-icons/fa";
-import {useState, useEffect} from "react";
+
 import heroImg from "../assets/hero.avif";
 
 const ImprovedThemedHero = () => {
@@ -70,7 +70,7 @@ const ImprovedThemedHero = () => {
 
               {/* Enhanced Description */}
               <p
-                className={`text-lg md:text-xl leading-relaxed text-base-200 transition-all duration-700 delay-700 `}
+                className="text-lg md:text-xl leading-relaxed text-white"
               >
                 Join hands with your local community to create real impact. From
                 road cleanups to tree plantations — discover, create, and

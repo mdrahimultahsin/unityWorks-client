@@ -55,7 +55,7 @@ const Gallery = () => {
         return (
                <div className="py-20 bg-base-100">
         <div className="container mx-auto px-4">
-          <div className="text-center mb-16">
+          <div className="text-center mb-10">
             <h2 className="text-4xl md:text-5xl font-bold text-base-content mb-6">
               Community <span className="text-secondary">In Action</span>
             </h2>

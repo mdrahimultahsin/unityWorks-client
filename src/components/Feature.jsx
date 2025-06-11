@@ -24,9 +24,9 @@ const Feature = () => {
     },
   ]
         return (
-                 <div className="py-20 bg-base-200">
+                 <div className="py-20 bg-base-300">
         <div className="container mx-auto px-4">
-          <div className="text-center mb-16">
+          <div className="text-center mb-10">
             <h2 className="text-4xl md:text-5xl font-bold text-base-content mb-6">
               Powerful Features for <span className="text-primary">Community Impact</span>
             </h2>

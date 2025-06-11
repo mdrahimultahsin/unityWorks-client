@@ -1,9 +1,8 @@
-import React, {useContext, useState} from "react";
+import React, { useState} from "react";
 import {FaEye, FaEyeSlash} from "react-icons/fa";
-import {Link, useLocation, useNavigate} from "react-router";
+import {Link} from "react-router";
 import google from "../../assets/google.png";
 
-import {toast} from "react-toastify";
 import Swal from "sweetalert2";
 import logo from "../../assets/logo.png";
 import { MdVisibility, MdVisibilityOff} from "react-icons/md";
