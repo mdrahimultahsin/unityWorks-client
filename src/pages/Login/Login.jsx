@@ -3,10 +3,39 @@ import {Link} from "react-router";
 import {MdEmail, MdVisibility, MdVisibilityOff} from "react-icons/md";
 import logo from "../../assets/logo.png";
 import google from "../../assets/google.png"; // ✅ Make sure this path is correct
+import useAuth from "../../hooks/useAuth";
+import Swal from "sweetalert2";
+import {toast} from "react-toastify";
 
 const Login = () => {
+  const {loginUser,loginWithGoogle} = useAuth();
   const [showPassword, setShowPassword] = useState(false);
-
+  const handleLogin = (e) => {
+    e.preventDefault();
+    const email = e.target.email.value;
+    const password = e.target.password.value;
+    loginUser(email, password)
+      .then(() => {
+        Swal.fire({
+          title: "Login Successfully!",
+          icon: "success",
+        });
+        e.target.reset()
+      })
+      .catch((error) => {
+        toast.error(error.message);
+      });
+  };
+  const handleLoginWithGoogle = () => {
+      loginWithGoogle()
+        .then(() => {
+          Swal.fire({
+            title: "Successfully Registered",
+            icon: "success",
+          });
+        })
+        .catch((error) => toast.error(error.message));
+    };
   return (
     <div className="min-h-screen flex items-center justify-center   p-4">
       <div className="w-full max-w-md bg-base-300">
@@ -21,7 +50,7 @@ const Login = () => {
           </div>
 
           {/* Login Form */}
-          <form className="space-y-6">
+          <form onSubmit={handleLogin} className="space-y-6">
             {/* Registration Input */}
             <div className="relative">
               <input
@@ -80,7 +109,7 @@ const Login = () => {
 
           {/* Google Login */}
           <div className="pb-2">
-            <button className="w-full btn-primary text-base-content hover:text-white btn-outline btn cursor-pointer font-medium py-6 rounded-2xl transition-colors mt-4 flex items-center justify-center gap-2">
+            <button type="button" onClick={handleLoginWithGoogle} className="w-full btn-primary text-base-content hover:text-white btn-outline btn cursor-pointer font-medium py-6 rounded-2xl transition-colors mt-4 flex items-center justify-center gap-2">
               <img className="w-6" src={google} alt="Google" />
               Login With Google
             </button>

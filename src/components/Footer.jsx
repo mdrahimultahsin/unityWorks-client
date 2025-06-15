@@ -56,28 +56,7 @@ const Footer = () => {
     ],
   };
 
-  const socialLinks = [
-    {
-      icon: FaFacebookF,
-      href: "#",
-      label: "Facebook",
-      color: "hover:text-blue-500",
-    },
-    {icon: FaTwitter, href: "#", label: "Twitter", color: "hover:text-sky-400"},
-    {
-      icon: FaInstagram,
-      href: "#",
-      label: "Instagram",
-      color: "hover:text-pink-500",
-    },
-    {
-      icon: FaLinkedinIn,
-      href: "#",
-      label: "LinkedIn",
-      color: "hover:text-blue-600",
-    },
-    {icon: FaYoutube, href: "#", label: "YouTube", color: "hover:text-red-500"},
-  ];
+  
 
   return (
     <div className="relative  overflow-hidden border-t border-base-200">
@@ -85,7 +64,7 @@ const Footer = () => {
         {/* Main Footer Content */}
         <div className="py-16 bg-base-300">
           <div className="container mx-auto px-4">
-            <div className="grid grid-cols-1 lg:grid-cols-4 gap-12">
+            <div className="grid grid-cols-1 lg:grid-cols-4 gap-12 px-4 lg:px-16">
               {/* Brand Section */}
               <div className="lg:col-span-1">
                 <div className="mb-6">
@@ -122,16 +101,19 @@ const Footer = () => {
 
                 {/* Social Links */}
                 <div className="flex gap-3">
-                  {socialLinks.map((social, index) => (
-                    <a
-                      key={index}
-                      href={social.href}
-                      aria-label={social.label}
-                      className={`bg-base-300 p-3 rounded-full text-base-content/70 hover:bg-primary hover:text-white transition-all duration-300 hover:scale-110 ${social.color}`}
-                    >
-                      <social.icon className="text-lg" />
-                    </a>
-                  ))}
+                  <a href="https://www.facebook.com/" target="blank" className="bg-base-300 p-3 rounded-full text-base-content/70 hover:bg-primary hover:text-white transition-all duration-300 hover:scale-110">
+                    <FaFacebookF className="text-lg" />
+                  </a>
+                  <a href="https://www.instagram.com/" target="blank" className="bg-base-300 p-3 rounded-full text-base-content/70 hover:bg-primary hover:text-white transition-all duration-300 hover:scale-110">
+                    <FaInstagram className="text-lg" />
+                  </a>
+                  <a href="https://www.linkedin.com/" target="blank" className="bg-base-300 p-3 rounded-full text-base-content/70 hover:bg-primary hover:text-white transition-all duration-300 hover:scale-110">
+                    <FaLinkedinIn className="text-lg" />
+                  </a>
+                  <a href="https://www.youtube.com/" target="blank" className="bg-base-300 p-3 rounded-full text-base-content/70 hover:bg-primary hover:text-white transition-all duration-300 hover:scale-110">
+                    <FaYoutube className="text-lg" />
+                  </a>
+                  
                 </div>
               </div>
 

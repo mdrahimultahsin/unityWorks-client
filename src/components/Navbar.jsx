@@ -1,24 +1,31 @@
-import React, {useState} from "react";
+import React, { useState} from "react";
 import logo from "../assets/logo.png";
 import {BiMenu} from "react-icons/bi";
 import {CiLogout} from "react-icons/ci";
 import {FaClipboardList, FaPlus} from "react-icons/fa";
 import {Link, NavLink, useNavigate} from "react-router";
 import {FaGear} from "react-icons/fa6";
-import { RiMenu2Fill } from "react-icons/ri";
+import {RiMenu2Fill} from "react-icons/ri";
+import useAuth from "../hooks/useAuth";
+import Swal from "sweetalert2";
 const Navbar = () => {
-  // const [user, setUser] = useState(null);
-  const user = true;
   const [isMenuOpen, setIsMenuOpen] = useState(true);
-
+  const {user, logoutUser} = useAuth();
   const navigate = useNavigate();
 
   const toggleMobileMenu = () => {
     setIsMenuOpen(!isMenuOpen);
   };
-
+  const handleLogout = () => {
+    logoutUser().then(() => {
+      Swal.fire({
+        title: "Successfully Logout!",
+        icon: "success",
+      });
+    });
+  };
   return (
-    <div className="navbar border-b border-base-200 px-4 lg:px-16 sticky top-0 z-50 py-3">
+    <div className="navbar border-b border-base-200 px-4 lg:px-16 sticky top-0 z-50 py-4">
       {/* Navbar Start - Logo and Mobile Menu */}
       <div className="navbar-start ">
         {/* Mobile Menu Button */}
@@ -30,12 +37,11 @@ const Navbar = () => {
             onClick={toggleMobileMenu}
           >
             <RiMenu2Fill size={26} />
-            
           </div>
           {isMenuOpen && (
             <ul
               tabIndex={0}
-              className="menu menu-sm dropdown-content mt-3 z-[5] p-2 shadow-lg bg-white border border-base-200 rounded-box w-64 top-11"
+              className="menu menu-sm dropdown-content mt-3 z-[5] p-2 shadow-lg bg-base-300 border border-base-200 rounded-box w-64 top-11"
             >
               <li>
                 <Link
@@ -54,7 +60,7 @@ const Navbar = () => {
                   </li>
                   <li>
                     <Link
-                      href="/create-event"
+                      to="/create-event"
                       className="text-base-content hover:text-primary font-medium px-4 py-2 rounded-lg text-base hover:bg-base-300 transition-all duration-200"
                     >
                       <FaPlus /> Create Event
@@ -62,7 +68,7 @@ const Navbar = () => {
                   </li>
                   <li>
                     <Link
-                      href="/manage-events"
+                      to="/manage-events"
                       className="text-base-content hover:text-primary font-medium px-4 py-2 rounded-lg text-base hover:bg-base-300 transition-all duration-200"
                     >
                       <FaGear /> Manage Events
@@ -78,7 +84,11 @@ const Navbar = () => {
                   </li>
                   <div className="divider my-2"></div>
                   <li>
-                    <button className="text-red-600 hover:text-red-700 py-2 w-full text-left text-base">
+                    <button
+                      type="button"
+                      onClick={handleLogout}
+                      className="text-red-600 hover:text-red-700 py-2 w-full text-left text-base"
+                    >
                       <CiLogout />
                       Logout
                     </button>
@@ -88,7 +98,7 @@ const Navbar = () => {
                 <li>
                   <button
                     onClick={() => navigate("/login")}
-                    className="btn btn-primary btn-sm mt-2"
+                    className="btn btn-primary text-white btn-sm mt-2"
                   >
                     Login
                   </button>
@@ -127,11 +137,7 @@ const Navbar = () => {
         <div className="mr-6">
           <label className="swap swap-rotate">
             {/* this hidden checkbox controls the state */}
-            <input
-              type="checkbox"
-              className="theme-controller"
-              value="dark"
-            />
+            <input type="checkbox" className="theme-controller" value="dark" />
 
             {/* sun icon */}
             <svg
@@ -154,24 +160,31 @@ const Navbar = () => {
         </div>
         {user ? (
           /* Logged In - Profile Dropdown */
-          <div className="dropdown dropdown-end flex gap-4 items-center">
+          <div className=" dropdown dropdown-end flex gap-4 items-center">
             <div
               tabIndex={0}
               role="button"
-              className="btn btn-ghost btn-circle avatar tooltip tooltip-bottom"
-              data-tip={user.name}
+              className="btn w-12 btn-ghost btn-circle avatar tooltip tooltip-bottom"
             >
-              <div className="w-10 rounded-full ring-2 ring-blue-200 hover:ring-blue-400 transition-all">
-                <img
-                  alt={user.name}
-                  src={user.profilePicture || "/placeholder.svg"}
-                  className="rounded-full"
-                />
+              <div className=" rounded-full ring-2 ring-blue-200 hover:ring-blue-400 transition-all p-1">
+                  
+                    <img
+                      alt={user?.displayName || "User"}
+                      src={user?.photoURL}
+                      className="w-full rounded-full"
+                      onError={(e) => {
+                        e.target.onerror = null;
+                        e.target.src =
+                          "https://www.freeiconspng.com/uploads/am-a-19-year-old-multimedia-artist-student-from-manila--21.png";
+                      }}
+                    />
+                 
+                
               </div>
             </div>
             <ul
               tabIndex={0}
-              className="menu menu-sm dropdown-content mt-3 z-[1] p-2 shadow-lg top-12 border border-base-200 rounded-box w-64"
+              className="menu bg-base-300 menu-sm dropdown-content mt-3 z-[10] p-2 shadow-lg top-12 border border-base-200 rounded-box w-64"
             >
               {/* User Info Header */}
               <li className="menu-title">
@@ -179,14 +192,20 @@ const Navbar = () => {
                   <div className="avatar">
                     <div className="w-8 rounded-full">
                       <img
-                        src={user.profilePicture || "/placeholder.svg"}
-                        alt={user.name}
+                        alt={user?.displayName || "User"}
+                        src={user?.photoURL}
+                        className="rounded-full"
+                        onError={(e) => {
+                          e.target.onerror = null;
+                          e.target.src =
+                            "https://www.freeiconspng.com/uploads/am-a-19-year-old-multimedia-artist-student-from-manila--21.png";
+                        }}
                       />
                     </div>
                   </div>
                   <div>
-                    <div className="font-semibold text-gray-800">
-                      {user.name}
+                    <div className="font-semibold text-base-content">
+                      {user.displayName}
                     </div>
                     <div className="text-xs text-gray-500">{user.email}</div>
                   </div>
@@ -227,7 +246,11 @@ const Navbar = () => {
 
               {/* Logout */}
               <li>
-                <button className="text-red-600 hover:text-red-700 hover:bg-red-50 py-2 w-full text-left text-sm">
+                <button
+                  type="button"
+                  onClick={handleLogout}
+                  className="text-red-600 hover:text-red-700 hover:bg-red-50 py-2 w-full text-left text-sm"
+                >
                   <CiLogout />
                   Logout
                 </button>
@@ -236,6 +259,8 @@ const Navbar = () => {
 
             <div className="hidden md:block">
               <button
+                type="button"
+                onClick={handleLogout}
                 className="btn btn-primary btn-outline bg-transparent
            hover:bg-primary hover:text-white px-6  cursor-pointer  py-2 w-full text-left text-sm"
               >

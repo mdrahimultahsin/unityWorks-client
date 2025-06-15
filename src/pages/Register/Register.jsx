@@ -5,26 +5,49 @@ import google from "../../assets/google.png";
 
 import Swal from "sweetalert2";
 import logo from "../../assets/logo.png";
-import { MdVisibility, MdVisibilityOff} from "react-icons/md";
+import {MdVisibility, MdVisibilityOff} from "react-icons/md";
+import {toast} from "react-toastify";
+import useAuth from "../../hooks/useAuth";
 const Register = () => {
   const [showPass, setShowPass] = useState(false);
-
-  const handleSignup = (e) => {
+  const {createUser, profileUpdate, loginWithGoogle} = useAuth();
+  const handleRegister = (e) => {
     e.preventDefault();
-    
-    // if (!/.{6,}/.test(password)) {
-    //   return toast.error("Password Must be 6 characters or longer");
-    // }
-    // if (!/[A-Z]/.test(password)) {
-    //   return toast.error("Password must contain at least one uppercase letter");
-    // }
-    // if (!/[a-z]/.test(password)) {
-    //   return toast.error("Password must contain at least one lowercase letter");
-    // }
-    
-   
+    const form = new FormData(e.target);
+    const {email, password, name, photo} = Object.fromEntries(form);
+    if (!/.{6,}/.test(password)) {
+      return toast.error("Password Must be 6 characters or longer");
+    }
+    if (!/[A-Z]/.test(password)) {
+      return toast.error("Password must contain at least one uppercase letter");
+    }
+    if (!/[a-z]/.test(password)) {
+      return toast.error("Password must contain at least one lowercase letter");
+    }
+    createUser(email, password)
+      .then(() => {
+        profileUpdate({displayName: name, photoURL: photo}).then(() => {
+          Swal.fire({
+            title: "Successfully Registered",
+            icon: "success",
+          });
+          e.target.reset();
+        });
+      })
+      .catch((error) => {
+        toast.error(error.message);
+      });
   };
-
+  const handleLoginWithGoogle = () => {
+    loginWithGoogle()
+      .then(() => {
+        Swal.fire({
+          title: "Successfully Registered",
+          icon: "success",
+        });
+      })
+      .catch((error) => toast.error(error.message));
+  };
   return (
     <div className="md:w-11/12 mx-auto px-4">
       <div className="  min-h-screen flex items-center justify-center md:gap-5 py-15 md:py-15 px-4 ">
@@ -37,10 +60,10 @@ const Register = () => {
             Join Taskly to post tasks, find freelance jobs, and manage your work
             easily. It only takes a minute to get started!
           </p>
-          <form onSubmit={handleSignup} className="space-y-4 pb-2">
+          <form onSubmit={handleRegister} className="space-y-4 pb-2">
             <div className="relative">
               <label className="block text-sm font-medium text-base-content mb-2">
-               Your Name
+                Your Name
               </label>
               <input
                 type="text"
@@ -49,7 +72,6 @@ const Register = () => {
                 className="w-full bg-transparent border border-primary rounded-full py-3 px-4 pr-12 text-neutral placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent"
                 required
               />
-             
             </div>
             <div className="relative">
               <label className="block text-sm font-medium text-base-content mb-2">
@@ -62,7 +84,6 @@ const Register = () => {
                 className="w-full bg-transparent border border-primary rounded-full py-3 px-4 pr-12 text-neutral placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent"
                 required
               />
-             
             </div>
             <div className="relative">
               <label className="block text-sm font-medium text-base-content mb-2">
@@ -75,13 +96,12 @@ const Register = () => {
                 className="w-full bg-transparent border border-primary rounded-full py-3 px-4 pr-12 text-neutral placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent"
                 required
               />
-             
             </div>
 
             {/* Password Input */}
             <div className="relative">
               <label className="block text-sm font-medium text-base-content mb-2">
-               Enter Your Password
+                Enter Your Password
               </label>
               <input
                 type={showPass ? "text" : "password"}
@@ -114,7 +134,11 @@ const Register = () => {
 
           {/* Google Login */}
           <div className="pb-2">
-            <button className="w-full btn-secondary text-base-content hover:text-white btn-outline btn cursor-pointer font-medium py-6 rounded-2xl transition-colors mt-4 flex items-center justify-center gap-2">
+            <button
+              type="button"
+              onClick={handleLoginWithGoogle}
+              className="w-full btn-secondary text-base-content hover:text-white btn-outline btn cursor-pointer font-medium py-6 rounded-2xl transition-colors mt-4 flex items-center justify-center gap-2"
+            >
               <img className="w-6" src={google} alt="Google" />
               Login With Google
             </button>

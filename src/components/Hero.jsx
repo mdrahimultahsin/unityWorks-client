@@ -1,17 +1,15 @@
-"use client";
+
 
 import {FiArrowRight} from "react-icons/fi";
 import {
   FaBullseye,
   FaChartLine,
   FaStar,
-  FaUsers,
-  FaCalendarAlt,
 } from "react-icons/fa";
 
 import heroImg from "../assets/hero.avif";
 
-const ImprovedThemedHero = () => {
+const Hero = () => {
   return (
     <div className="relative h-screen w-full overflow-hidden bg-base-100">
       {/* Background Image with Parallax Effect */}
@@ -133,4 +131,4 @@ const ImprovedThemedHero = () => {
   );
 };
 
-export default ImprovedThemedHero;
+export default Hero;

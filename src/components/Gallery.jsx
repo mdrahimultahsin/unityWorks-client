@@ -57,14 +57,14 @@ const Gallery = () => {
         <div className="container mx-auto px-4">
           <div className="text-center mb-10">
             <h2 className="text-4xl md:text-5xl font-bold text-base-content mb-6">
-              Community <span className="text-secondary">In Action</span>
+              Community <span className="text-primary">In Action</span>
             </h2>
             <p className="text-xl text-base-content/70 max-w-3xl mx-auto">
               Witness the incredible impact our community members are making across different cities and causes
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 px-4 lg:px-16">
             {galleryImages.map((galleryImg) => (
               <div
                 key={galleryImg.id}
