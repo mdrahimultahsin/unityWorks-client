@@ -55,7 +55,7 @@ const Hero = () => {
 
               {/* Enhanced Main Heading */}
               <div className={`transition-all duration-700 delay-500 `}>
-                <h1 className="text-4xl md:text-5xl lg:text-6xl font-black leading-tight text-base-content mb-4">
+                <h1 className="text-4xl md:text-5xl lg:text-6xl font-black leading-tight text-base-content mb-4 font-heading">
                   Join Hands for a{" "}
                   <span className="relative">
                     <span className="text-accent drop-shadow-lg">

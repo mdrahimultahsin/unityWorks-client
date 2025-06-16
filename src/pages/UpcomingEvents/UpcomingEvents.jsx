@@ -1,4 +1,4 @@
-import {useState, useMemo} from "react";
+import {useState} from "react";
 import {
   FiCalendar,
   FiMapPin,
@@ -8,11 +8,11 @@ import {
   FiUser,
   FiDollarSign,
 } from "react-icons/fi";
-import {useLoaderData} from "react-router";
+import {Link, useLoaderData} from "react-router";
 
 const UpcomingEvents = () => {
   const [selectedCategory, setSelectedCategory] = useState("All");
-  const [selectedEventType, setSelectedEventType] = useState("All");
+ 
   const eventsData = useLoaderData();
 
   return (
@@ -20,7 +20,7 @@ const UpcomingEvents = () => {
       <div className="max-w-7xl mx-auto">
         {/* Header */}
         <div className="text-center mb-8">
-          <h1 className="text-4xl md:text-5xl font-bold text-base-content mb-4">
+          <h1 className="text-4xl md:text-5xl text-base-content mb-4 font-bold font-heading">
             Upcoming Events
           </h1>
           <p className="text-lg text-base-content/70 max-w-2xl mx-auto">
@@ -92,7 +92,7 @@ const UpcomingEvents = () => {
 
                 <div className="card-body p-4">
                   {/* Event Title */}
-                  <h2 className="card-title text-lg font-bold line-clamp-2 mb-2">
+                  <h2 className="card-title text-lg line-clamp-2 mb-2 font-bold font-heading">
                     {event.title}
                   </h2>
 
@@ -150,9 +150,9 @@ const UpcomingEvents = () => {
 
                   {/* View Event Button */}
                   <div className="card-actions justify-end">
-                    <button className="btn btn-primary text-white rounded-full w-full">
+                    <Link to={`/view-event/${event._id}`} className="btn btn-primary text-white rounded-full w-full">
                       View Event
-                    </button>
+                    </Link>
                   </div>
                 </div>
               </div>

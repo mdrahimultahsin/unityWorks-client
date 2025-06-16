@@ -52,7 +52,9 @@ const CreateEvent = () => {
     const formData = new FormData(form);
     const eventData = Object.fromEntries(formData);
     eventData.email = user.email;
-    console.log(eventData);
+    eventData.organizer = user.displayName;
+    eventData.organizerPhoto = user?.photoURL;
+    
 
     // add event to db
     fetch(`${import.meta.env.VITE_apiURL}/add-event`, {
@@ -96,7 +98,7 @@ const CreateEvent = () => {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-base-300 via-base-200 to-base-300 py-8 px-4">
+    <div className="min-h-screen bg-gradient-to-br from-base-300 via-base-300 to-base-300 py-8 px-6">
       <div className="container mx-auto max-w-4xl">
         {/* Header */}
         <div className="mb-8">
@@ -108,7 +110,7 @@ const CreateEvent = () => {
             Back to Events
           </button>
           <div className="text-center">
-            <h1 className="text-4xl md:text-5xl font-bold text-base-content mb-4">
+            <h1 className="text-4xl md:text-5xl font-bold font-heading text-base-content mb-4">
               Create New <span className="text-primary">Community Event</span>
             </h1>
             <p className="text-xl text-base-content/70 max-w-2xl mx-auto">
@@ -119,7 +121,7 @@ const CreateEvent = () => {
         </div>
 
         {/* Form */}
-        <div className="bg-base-100 rounded-3xl shadow-2xl border border-base-300 overflow-hidden">
+        <div className="bg-base-100 rounded-3xl shadow-lg border border-base-300 overflow-hidden">
           <div className="bg-gradient-to-r from-primary to-secondary p-6">
             <div className="flex items-center gap-3 text-white">
               <div className="bg-white/20 p-2 rounded-full">
@@ -213,7 +215,7 @@ const CreateEvent = () => {
                       name="eventDate"
                       required
                     />
-                    <FaCalendarAlt className="absolute right-4 top-1/2 transform -translate-y-1/2 text-primary/60 cursor-pointer pointer-events-none" />
+                    <FaCalendarAlt className="absolute right-4 top-1/2 transform -translate-y-1/2 text-primary/60 cursor-pointer pointer-events-none z-10" />
                   </div>
                 </div>
               </div>
@@ -295,7 +297,7 @@ const CreateEvent = () => {
         </div>
 
         {/* Help Section */}
-        <div className="mt-8 bg-base-100/50 backdrop-blur-sm rounded-2xl p-6 border border-base-300">
+        <div className="mt-8 bg-base-100/50 backdrop-blur-sm rounded-2xl shadow-xl p-6 border border-base-300">
           <h3 className="text-lg font-bold text-base-content mb-4">
             💡 Tips for Creating a Great Event
           </h3>

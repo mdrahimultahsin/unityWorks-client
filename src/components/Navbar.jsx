@@ -1,4 +1,4 @@
-import React, { useState} from "react";
+import React, {useState} from "react";
 import logo from "../assets/logo.png";
 import {BiMenu} from "react-icons/bi";
 import {CiLogout} from "react-icons/ci";
@@ -25,7 +25,7 @@ const Navbar = () => {
     });
   };
   return (
-    <div className="navbar border-b border-base-200 px-4 lg:px-16 sticky top-0 z-50 py-4">
+    <div className="navbar border-b border-base-300 px-4 lg:px-16 sticky top-0 z-50 py-4">
       {/* Navbar Start - Logo and Mobile Menu */}
       <div className="navbar-start ">
         {/* Mobile Menu Button */}
@@ -160,28 +160,34 @@ const Navbar = () => {
         </div>
         {user ? (
           /* Logged In - Profile Dropdown */
-          <div className=" dropdown dropdown-end flex gap-4 items-center">
+          <div className="dropdown dropdown-end flex gap-4 items-center">
+            {/* Avatar and Tooltip Wrapper */}
             <div
               tabIndex={0}
               role="button"
-              className="btn w-12 btn-ghost btn-circle avatar tooltip tooltip-bottom"
+              className="relative group btn w-12 btn-ghost btn-circle avatar text-white"
             >
-              <div className=" rounded-full ring-2 ring-blue-200 hover:ring-blue-400 transition-all p-1">
-                  
-                    <img
-                      alt={user?.displayName || "User"}
-                      src={user?.photoURL}
-                      className="w-full rounded-full"
-                      onError={(e) => {
-                        e.target.onerror = null;
-                        e.target.src =
-                          "https://www.freeiconspng.com/uploads/am-a-19-year-old-multimedia-artist-student-from-manila--21.png";
-                      }}
-                    />
-                 
-                
+              {/* Avatar Image */}
+              <div className="rounded-full ring-2 ring-blue-200 hover:ring-blue-400 transition-all p-1">
+                <img
+                  alt={user?.displayName || "User"}
+                  src={user?.photoURL}
+                  className="w-full rounded-full cursor-pointer"
+                  onError={(e) => {
+                    e.target.onerror = null;
+                    e.target.src =
+                      "https://www.freeiconspng.com/uploads/am-a-19-year-old-multimedia-artist-student-from-manila--21.png";
+                  }}
+                />
+              </div>
+
+              {/* Tooltip Below */}
+              <div className="absolute hidden opacity-0 group-hover:opacity-100 group-hover:flex md:min-w-20 md:h-10 top-full left-1/2 -translate-x-1/2 mt-6 bg-base-300 text-base-content text-xs px-3 py-2 rounded shadow z-50">
+                {user?.displayName || "Anonymous"}
               </div>
             </div>
+
+            {/* Dropdown Menu */}
             <ul
               tabIndex={0}
               className="menu bg-base-300 menu-sm dropdown-content mt-3 z-[10] p-2 shadow-lg top-12 border border-base-200 rounded-box w-64"
@@ -211,13 +217,14 @@ const Navbar = () => {
                   </div>
                 </div>
               </li>
+
               <div className="divider my-1"></div>
 
-              {/* Protected Routes */}
+              {/* Links */}
               <li>
                 <Link
                   to="/create-event"
-                  className="text-base-content hover:text-primary text-sm px-4 py-2 rounded-lg  hover:bg-base-300 transition-all duration-200"
+                  className="text-base-content hover:text-primary text-sm px-4 py-2 rounded-lg hover:bg-base-300 transition-all duration-200"
                 >
                   <FaPlus />
                   Create Event
@@ -235,7 +242,7 @@ const Navbar = () => {
               <li>
                 <Link
                   to="/joined-events"
-                  className="text-base-content hover:text-primary  px-4 py-2 rounded-lg text-sm hover:bg-base-300 transition-all duration-200"
+                  className="text-base-content hover:text-primary px-4 py-2 rounded-lg text-sm hover:bg-base-300 transition-all duration-200"
                 >
                   <FaClipboardList />
                   Joined Events
@@ -244,7 +251,6 @@ const Navbar = () => {
 
               <div className="divider my-1"></div>
 
-              {/* Logout */}
               <li>
                 <button
                   type="button"
@@ -257,12 +263,12 @@ const Navbar = () => {
               </li>
             </ul>
 
+            {/* Optional Logout Button (md and up) */}
             <div className="hidden md:block">
               <button
                 type="button"
                 onClick={handleLogout}
-                className="btn btn-primary btn-outline bg-transparent
-           hover:bg-primary hover:text-white px-6  cursor-pointer  py-2 w-full text-left text-sm"
+                className="btn btn-primary btn-outline bg-transparent hover:bg-primary hover:text-white px-6 cursor-pointer py-2 w-full text-left text-sm"
               >
                 <CiLogout />
                 Logout

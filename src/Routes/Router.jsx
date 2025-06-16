@@ -7,6 +7,8 @@ import Register from "../pages/Register/Register";
 import CreateEvent from "../pages/CreateEvent/CreateEvent";
 import PrivateRoute from "./PrivateRoute";
 import Spinner from "../components/Spinner";
+import EventDetails from "../pages/EventDetails/EventDetails";
+import JoinedEvents from "../pages/JoinedEvents/JoinedEvents";
 
 export const router = createBrowserRouter([
   {
@@ -20,14 +22,33 @@ export const router = createBrowserRouter([
       {
         path: "upcoming-events",
         Component: UpcomingEvents,
-        loader:()=>fetch(`${import.meta.env.VITE_apiURL}/events`),
-        hydrateFallbackElement:<Spinner/>
+        loader: () => fetch(`${import.meta.env.VITE_apiURL}/events`),
+        hydrateFallbackElement: <Spinner />,
       },
       {
         path: "create-event",
         element: (
           <PrivateRoute>
             <CreateEvent />
+          </PrivateRoute>
+        ),
+      },
+      {
+        path: "view-event/:id",
+        element: (
+          <PrivateRoute>
+            <EventDetails />
+          </PrivateRoute>
+        ),
+        loader: ({params}) =>
+          fetch(`${import.meta.env.VITE_apiURL}/view-event/${params.id}`),
+        hydrateFallbackElement: <Spinner />,
+      },
+      {
+        path: "joined-events",
+        element: (
+          <PrivateRoute>
+            <JoinedEvents />
           </PrivateRoute>
         ),
       },

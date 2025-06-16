@@ -1,5 +1,5 @@
 import {useState} from "react";
-import {Link} from "react-router";
+import {Link, useNavigate} from "react-router";
 import {MdEmail, MdVisibility, MdVisibilityOff} from "react-icons/md";
 import logo from "../../assets/logo.png";
 import google from "../../assets/google.png"; // ✅ Make sure this path is correct
@@ -10,6 +10,7 @@ import {toast} from "react-toastify";
 const Login = () => {
   const {loginUser,loginWithGoogle} = useAuth();
   const [showPassword, setShowPassword] = useState(false);
+  const navigate = useNavigate()
   const handleLogin = (e) => {
     e.preventDefault();
     const email = e.target.email.value;
@@ -20,6 +21,7 @@ const Login = () => {
           title: "Login Successfully!",
           icon: "success",
         });
+        navigate("/")
         e.target.reset()
       })
       .catch((error) => {
@@ -33,6 +35,7 @@ const Login = () => {
             title: "Successfully Registered",
             icon: "success",
           });
+          navigate("/")
         })
         .catch((error) => toast.error(error.message));
     };
@@ -43,7 +46,7 @@ const Login = () => {
           {/* Header */}
           <div className="text-center mb-8">
             <img className="w-10 mx-auto" src={logo} alt="Logo" />
-            <h1 className="text-2xl font-bold">
+            <h1 className="text-2xl font-bold font-heading">
               Please <span className="text-primary">Login</span> Your
             </h1>
             <h2 className="text-2xl font-bold">Account?</h2>

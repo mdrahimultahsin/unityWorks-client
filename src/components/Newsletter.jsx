@@ -12,7 +12,7 @@ const Newsletter = () => {
               <div className="bg-primary/10 p-4 rounded-full w-fit mx-auto mb-6">
                 <FaEnvelope className="text-4xl text-primary" />
               </div>
-              <h2 className="text-4xl md:text-5xl font-bold text-base-content mb-6">
+              <h2 className="text-4xl md:text-5xl font-bold font-heading text-base-content mb-6">
                 Stay <span className="text-primary">Connected</span> with Our
                 Community
               </h2>
@@ -25,14 +25,14 @@ const Newsletter = () => {
 
             <div className="max-w-md mx-auto">
               <div className="flex flex-col sm:flex-row gap-4">
-                <div className="flex-1 relative">
+                <div className="flex-1 relative ">
                   <input
                     type="email"
                   
                     placeholder="Enter your email address"
                     className="input input-lg w-full pl-12 pr-4 rounded-full border-2 border-primary/20 focus:border-primary"
                   />
-                  <FiMail className="absolute left-4 top-1/2 transform -translate-y-1/2 text-primary/60" />
+                  <FiMail className="z-[100] absolute left-4 top-1/2 transform -translate-y-1/2 text-primary/60" />
                 </div>
                 <button className="btn btn-primary text-white btn-lg rounded-full px-8 hover:scale-105 transition-transform duration-300">
                   Subscribe

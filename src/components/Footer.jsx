@@ -62,7 +62,7 @@ const Footer = () => {
     <div className="relative  overflow-hidden border-t border-base-200">
       <div className="relative">
         {/* Main Footer Content */}
-        <div className="py-16 bg-base-300">
+        <div className="py-16 bg-base-100">
           <div className="container mx-auto px-4">
             <div className="grid grid-cols-1 lg:grid-cols-4 gap-12 px-4 lg:px-16">
               {/* Brand Section */}
