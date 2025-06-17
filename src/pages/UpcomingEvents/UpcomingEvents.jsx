@@ -12,7 +12,7 @@ import {Link, useLoaderData} from "react-router";
 
 const UpcomingEvents = () => {
   const [selectedCategory, setSelectedCategory] = useState("All");
- 
+
   const eventsData = useLoaderData();
 
   return (
@@ -50,8 +50,6 @@ const UpcomingEvents = () => {
               <option value="All">All</option>
             </select>
           </div>
-
-        
         </div>
 
         {/* Events Grid */}
@@ -79,9 +77,7 @@ const UpcomingEvents = () => {
                     alt={event.title}
                     className="w-full h-48 object-cover"
                   />
-                  <div className="absolute top-4 left-4">
-                    
-                  </div>
+                  <div className="absolute top-4 left-4"></div>
                   <div className="absolute top-4 right-4">
                     <div className="badge badge-neutral badge-lg">
                       <FiTag className="w-3 h-3 mr-1" />
@@ -106,12 +102,8 @@ const UpcomingEvents = () => {
                     {/* Date and Time */}
                     <div className="flex items-center gap-2 text-sm">
                       <FiCalendar className="w-4 h-4 text-primary" />
-                      <span className="font-medium">
-                       {event.eventDate}
-                      </span>
+                      <span className="font-medium">{event.eventDate}</span>
                     </div>
-
-                    
 
                     {/* Location */}
                     <div className="flex items-center gap-2 text-sm">
@@ -128,29 +120,16 @@ const UpcomingEvents = () => {
                     {/* Attendees */}
                     <div className="flex items-center gap-2 text-sm">
                       <FiUsers className="w-4 h-4 text-primary" />
-                      <span>
-                        {event.attendees}/{event.maxAttendees} attending
-                      </span>
+                      <span>{event.participant} Participate</span>
                     </div>
-
-                    
-                  </div>
-
-                  {/* Progress Bar for Attendance */}
-                  <div className="mb-4">
-                    <div className="flex justify-between text-xs mb-1">
-                      <span>Attendance</span>
-                      <span>
-                        10
-                      </span>
-                    </div>
-                    <progress className="progress  w-full" value="10" max="500"></progress>
-                    
                   </div>
 
                   {/* View Event Button */}
                   <div className="card-actions justify-end">
-                    <Link to={`/view-event/${event._id}`} className="btn btn-primary text-white rounded-full w-full">
+                    <Link
+                      to={`/view-event/${event._id}`}
+                      className="btn btn-primary text-white rounded-full w-full"
+                    >
                       View Event
                     </Link>
                   </div>

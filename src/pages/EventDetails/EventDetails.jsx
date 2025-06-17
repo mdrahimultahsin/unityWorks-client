@@ -23,9 +23,9 @@ const EventDetails = () => {
     axios
       .post(`${import.meta.env.VITE_apiURL}/join-event`, {
         eventId,
-        eventTitle:eventData.title,
-        eventLocation:eventData?.location,
-        eventDate:eventData?.eventDate,
+        eventTitle: eventData.title,
+        eventLocation: eventData?.location,
+        eventDate: eventData?.eventDate,
         userName: user?.displayName,
         userEmail: user?.email,
         userPhotoURL: user?.photoURL,
@@ -36,6 +36,9 @@ const EventDetails = () => {
           toast.success("Joined an event");
         }
       });
+    axios
+      .patch(`${import.meta.env.VITE_apiURL}/join-event/${eventId}`)
+      .then((res) => console.log(res));
   };
   return (
     <div className="min-h-screen bg-base-100">
@@ -133,16 +136,16 @@ const EventDetails = () => {
                 <span className="font-semibold">Participants</span>
               </div>
               <span className="text-sm text-base-content/70">
-                {eventData.currentParticipants} / {eventData.maxParticipants}
+                {eventData.participant} / 100
               </span>
             </div>
             <progress
               className="progress progress-primary w-full"
-              value={eventData.currentParticipants}
-              max={eventData.maxParticipants}
+              value={eventData.participant}
+             max="100"
             ></progress>
             <p className="text-sm text-base-content/70 mt-2">
-              20% filled • 50 spots remaining
+             {100-eventData.participant} spots remaining
             </p>
           </div>
         </div>
