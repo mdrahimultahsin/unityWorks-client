@@ -9,6 +9,7 @@ import PrivateRoute from "./PrivateRoute";
 import Spinner from "../components/Spinner";
 import EventDetails from "../pages/EventDetails/EventDetails";
 import JoinedEvents from "../pages/JoinedEvents/JoinedEvents";
+import ManageEvents from "../pages/ManageEvents/ManageEvents";
 
 export const router = createBrowserRouter([
   {
@@ -49,6 +50,14 @@ export const router = createBrowserRouter([
         element: (
           <PrivateRoute>
             <JoinedEvents />
+          </PrivateRoute>
+        ),
+      },
+      {
+        path: "manage-events",
+        element: (
+          <PrivateRoute>
+            <ManageEvents />
           </PrivateRoute>
         ),
       },
