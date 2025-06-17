@@ -1,11 +1,220 @@
-import React from 'react';
+import {useEffect, useState} from "react";
+
+import axios from "axios";
+import {
+  FaEdit,
+  FaTrash,
+  FaEye,
+  FaPlus,
+  FaSearch,
+  FaCalendarAlt,
+  FaMapMarkerAlt,
+  FaUsers,
+  FaTag,
+} from "react-icons/fa";
+import {Link} from "react-router";
+import useAuth from "../../hooks/useAuth";
+import Spinner from "../../components/Spinner";
 
 const ManageEvents = () => {
-        return (
-                <div>
-                        
+  const [myEvents, setMyEvents] = useState([]);
+  const [loading, setLoading] = useState(false);
+  const {user} = useAuth();
+  useEffect(() => {
+    setLoading(true);
+    axios
+      .get(`${import.meta.env.VITE_apiURL}/events?email=${user.email}`)
+      .then((res) => {
+        setMyEvents(res.data);
+        setLoading(false);
+      });
+  }, [user]);
+
+  // Get unique event types for filter
+//   const eventTypes = [
+//     "all",
+//     "upcoming",
+//     "past",
+//     ...new Set(myEvents.map((event) => event.eventType?.toLowerCase())),
+//   ];
+
+  // Loading state
+  if (loading) {
+    return <Spinner />;
+  }
+
+  return (
+    <div className="max-w-7xl mx-auto px-4 py-6">
+      {/* Header */}
+      <div className="flex flex-col md:flex-row md:items-center md:justify-between mb-8">
+        <div>
+          <h1 className="text-3xl font-bold text-base-content mb-2">
+            Manage Events
+          </h1>
+          <p className="text-base-content/70">
+            You have created {myEvents.length} event
+            {myEvents.length !== 1 ? "s" : ""}
+          </p>
+        </div>
+        <Link
+          to="/create-event"
+          className="btn btn-primary text-white mt-4 md:mt-0"
+        >
+          <FaPlus className="w-4 h-4 mr-2" />
+          Create New Event
+        </Link>
+      </div>
+
+      {/* Search and Filter */}
+      <div className="flex flex-col md:flex-row gap-4 mb-6">
+        <div className="form-control flex-1">
+          <div className="input-group relative">
+            <span>
+              <FaSearch className="w-4 h-4 absolute z-10 right-5 top-3" />
+            </span>
+            <input
+              type="text"
+              placeholder="Search events..."
+              className="input input-bordered w-full"
+            />
+          </div>
+        </div>
+
+        <div className="form-control">
+          <div className="input-group rea">
+            <select className="select select-bordered">
+              <option value="all">All Events</option>
+              <option value="upcoming">Upcoming</option>
+              <option value="past">Past Events</option>
+              {myEvents
+                .map((event) => event.eventType)
+                .filter(
+                  (type, index, arr) => type && arr.indexOf(type) === index
+                )
+                .map((type) => (
+                  <option key={type} value={type.toLowerCase()}>
+                    {type}
+                  </option>
+                ))}
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div className="text-center py-10">
+        {myEvents.length === 0 ? (
+          <div>
+            <div className="text-6xl mb-6">📅</div>
+            <h3 className="text-2xl font-bold text-base-content mb-3">
+              No Events Created Yet
+            </h3>
+            <p className="text-base-content/70 mb-6">
+              Start creating amazing events and bring people together!
+            </p>
+            <Link to="/create-event" className="btn btn-primary btn-lg">
+              <FaPlus className="w-4 h-4 mr-2" />
+              Create Your First Event
+            </Link>
+          </div>
+        ) : (
+          <div className="grid gap-6 sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+            {myEvents.map((event) => {
+              return (
+                <div
+                  key={event._id}
+                  className="card bg-base-100 shadow-lg hover:shadow-xl transition-all duration-300 border border-base-200"
+                >
+                  {/* Event Image */}
+                  <figure className="relative h-48 bg-gradient-to-br from-primary/10 to-secondary/10">
+                    {event.thumbnailUrl ? (
+                      <img
+                        src={event.thumbnailUrl || "/placeholder.svg"}
+                        alt={event.title}
+                        className="w-full h-full object-cover"
+                      />
+                    ) : (
+                      <div className="flex items-center justify-center w-full h-full">
+                        <FaCalendarAlt className="text-4xl text-primary/30" />
+                      </div>
+                    )}
+
+                    {/* Status Badge */}
+                    <div className="absolute top-3 right-3">
+                      <div className={`badge badge-sm font-semibold badge-primary text-white`}>
+                        Active
+                      </div>
+                    </div>
+
+                    {/* Event Type Badge */}
+                    {event.eventType && (
+                      <div className="absolute top-3 left-3">
+                        <div className="badge badge-neutral badge-lg">
+                          <FaTag className="w-3 h-3 mr-1" />
+                          {event.eventType}
+                        </div>
+                      </div>
+                    )}
+                  </figure>
+
+                  <div className="card-body p-4">
+                    {/* Event Title */}
+                    <h2 className="card-title text-lg font-bold line-clamp-2 mb-3">
+                      {event.title}
+                    </h2>
+
+                    {/* Event Details */}
+                    <div className="space-y-2 mb-4">
+                      <div className="flex items-center text-sm text-base-content/70">
+                        <FaCalendarAlt className="w-4 h-4 mr-2 text-primary flex-shrink-0" />
+                        <span>{event.eventDate}</span>
+                      </div>
+
+                      <div className="flex items-center text-sm text-base-content/70">
+                        <FaMapMarkerAlt className="w-4 h-4 mr-2 text-primary flex-shrink-0" />
+                        <span className="truncate">{event.location}</span>
+                      </div>
+
+                      {event.participant && (
+                        <div className="flex items-center text-sm text-base-content/70">
+                          <FaUsers className="w-4 h-4 mr-2 text-primary flex-shrink-0" />
+                          <span>{event.participant} participants</span>
+                        </div>
+                      )}
+                    </div>
+
+                    {/* Description Preview */}
+                    {event.description && (
+                      <p className="text-sm text-base-content/60 line-clamp-2 mb-4 text-left">
+                        {event.description}
+                      </p>
+                    )}
+
+                    {/* Action Buttons */}
+                    <div className="card-actions justify-end mt-auto">
+                      <div className="btn-group space-x-4">
+                        <Link
+                          to={`/view-event/${event._id}`}
+                          className="btn btn-sm btn-secondary"
+                        >
+                          <FaEye className="w-3 h-3" />
+                        </Link>
+                        <button className="btn btn-sm btn-primary text-white">
+                          <FaEdit className="w-3 h-3" />
+                        </button>
+                        <button className="btn btn-sm btn-error">
+                          <FaTrash className="w-3 h-3" />
+                        </button>
+                      </div>
+                    </div>
+                  </div>
                 </div>
-        );
+              );
+            })}
+          </div>
+        )}
+      </div>
+    </div>
+  );
 };
 
 export default ManageEvents;
