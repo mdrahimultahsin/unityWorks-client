@@ -38,7 +38,7 @@ const EventDetails = () => {
       });
     axios
       .patch(`${import.meta.env.VITE_apiURL}/join-event/${eventId}`)
-      .then((res) => console.log(res));
+      .then(() => {});
   };
   return (
     <div className="min-h-screen bg-base-100">
@@ -136,16 +136,16 @@ const EventDetails = () => {
                 <span className="font-semibold">Participants</span>
               </div>
               <span className="text-sm text-base-content/70">
-                {eventData.participant} / 100
+                {eventData.participant || 0} / 100
               </span>
             </div>
             <progress
               className="progress progress-primary w-full"
-              value={eventData.participant}
-             max="100"
+              value={eventData.participant || 0}
+              max="100"
             ></progress>
             <p className="text-sm text-base-content/70 mt-2">
-             {100-eventData.participant} spots remaining
+              {100 - (eventData.participant || 0)} + Spots remaining
             </p>
           </div>
         </div>

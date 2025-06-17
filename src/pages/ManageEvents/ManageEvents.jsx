@@ -11,14 +11,21 @@ import {
   FaMapMarkerAlt,
   FaUsers,
   FaTag,
+  FaTimes,
+  FaSave,
 } from "react-icons/fa";
 import {Link} from "react-router";
 import useAuth from "../../hooks/useAuth";
 import Spinner from "../../components/Spinner";
+import Swal from "sweetalert2";
+import DatePicker from "react-datepicker";
 
 const ManageEvents = () => {
   const [myEvents, setMyEvents] = useState([]);
   const [loading, setLoading] = useState(false);
+  const [isEditModalOpen, setIsEditModalOpen] = useState(false);
+  const [updateLoading, setUpdateLoading] = useState(false);
+  const [eventDate, setEventDate] = useState(null);
   const {user} = useAuth();
   useEffect(() => {
     setLoading(true);
@@ -30,13 +37,46 @@ const ManageEvents = () => {
       });
   }, [user]);
 
+  //Update Event
+  const handleUpdateEvent = (e) => {
+    e.preventDefault();
+    const form = new FormData(e.target);
+    const updateEventData = Object.fromEntries(form);
+    console.log(updateEventData);
+  };
+  //Delete Event
+  const handleDeleteEvent = (eventId) => {
+    Swal.fire({
+      title: "Are you sure?",
+      text: "You won't be able to revert this!",
+      icon: "warning",
+      showCancelButton: true,
+      confirmButtonColor: "#3085d6",
+      cancelButtonColor: "#d33",
+      confirmButtonText: "Yes, delete it!",
+    }).then((result) => {
+      if (result.isConfirmed) {
+        axios
+          .delete(`${import.meta.env.VITE_apiURL}/events/${eventId}`)
+          .then((res) => {
+            if (res.data.deletedCount) {
+              Swal.fire({
+                title: "Deleted!",
+                text: "Your file has been deleted.",
+                icon: "success",
+              });
+            }
+          });
+      }
+    });
+  };
   // Get unique event types for filter
-//   const eventTypes = [
-//     "all",
-//     "upcoming",
-//     "past",
-//     ...new Set(myEvents.map((event) => event.eventType?.toLowerCase())),
-//   ];
+  //   const eventTypes = [
+  //     "all",
+  //     "upcoming",
+  //     "past",
+  //     ...new Set(myEvents.map((event) => event.eventType?.toLowerCase())),
+  //   ];
 
   // Loading state
   if (loading) {
@@ -111,7 +151,10 @@ const ManageEvents = () => {
             <p className="text-base-content/70 mb-6">
               Start creating amazing events and bring people together!
             </p>
-            <Link to="/create-event" className="btn btn-primary btn-lg">
+            <Link
+              to="/create-event"
+              className="btn btn-primary text-white btn-lg"
+            >
               <FaPlus className="w-4 h-4 mr-2" />
               Create Your First Event
             </Link>
@@ -140,7 +183,9 @@ const ManageEvents = () => {
 
                     {/* Status Badge */}
                     <div className="absolute top-3 right-3">
-                      <div className={`badge badge-sm font-semibold badge-primary text-white`}>
+                      <div
+                        className={`badge badge-sm font-semibold badge-primary text-white`}
+                      >
                         Active
                       </div>
                     </div>
@@ -198,21 +243,152 @@ const ManageEvents = () => {
                         >
                           <FaEye className="w-3 h-3" />
                         </Link>
-                        <button className="btn btn-sm btn-primary text-white">
+                        <button
+                          onClick={() => setIsEditModalOpen(true)}
+                          className="btn btn-sm btn-primary text-white"
+                        >
                           <FaEdit className="w-3 h-3" />
                         </button>
-                        <button className="btn btn-sm btn-error">
+                        <button
+                          onClick={() => handleDeleteEvent(event._id)}
+                          className="btn btn-sm btn-error"
+                        >
                           <FaTrash className="w-3 h-3" />
                         </button>
                       </div>
                     </div>
                   </div>
+                  {/* Edit Event Modal */}
+      {isEditModalOpen && (
+        <div className="modal modal-open">
+          <div className="modal-box w-11/12 max-w-2xl">
+            <div className="flex justify-between items-center mb-4">
+              <h3 className="font-bold text-lg">Edit Event</h3>
+              <button
+                className="btn btn-sm btn-circle bg-base-300"
+                onClick={() => setIsEditModalOpen(false)}
+              >
+                <FaTimes />
+              </button>
+            </div>
+
+            <form onSubmit={handleUpdateEvent} className="space-y-4">
+              <div className="form-control">
+                <label className="label">
+                  <span className="label-text">Event Title: </span>
+                </label>
+                <input
+                  type="text"
+                  name="title"
+                  defaultValue={event.title}
+                  className="input input-bordered"
+                  required
+                />
+              </div>
+
+              <div className="form-control">
+                <label className="label">
+                  <span className="label-text">Event Type: </span>
+                </label>
+                <select
+                  name="eventType"
+                  className="select select-bordered"
+                  defaultValue={event.eventType}
+                  required
+                >
+                  <option  value="">Select Type</option>
+                  <option value="cleanup">Cleanup</option>
+                  <option value="workshop">Workshop</option>
+                  <option value="conference">Conference</option>
+                  <option value="meetup">Meetup</option>
+                  <option value="festival">Festival</option>
+                </select>
+              </div>
+
+              <div className="form-control">
+                <label className="label">
+                  <span className="label-text">Location: </span>
+                </label>
+                <input
+                  name="location"
+                  type="text"
+                  defaultValue={event.location}
+                  className="input input-bordered"
+                  required
+                />
+              </div>
+
+              <div className="form-control">
+                <label className="label">
+                  <span className="label-text">Event Date: </span>
+                  <div className="relative">
+                    <DatePicker
+                      selected={eventDate}
+                      onChange={(date) => setEventDate(date)}
+                      minDate={new Date(Date.now())}
+                      dateFormat="MMMM d, yyyy"
+                      placeholderText="Select event date"
+                      className={`input input-lg w-full rounded-2xl border-2 transition-all duration-300 border-base-300 focus:border-primary `}
+                      wrapperClassName="w-full"
+                      name="eventDate"
+                      required
+                    />
+                    <FaCalendarAlt className="absolute right-4 top-1/2 transform -translate-y-1/2 text-primary/60 cursor-pointer pointer-events-none z-10" />
+                  </div>
+                </label>
+              </div>
+
+              <div className="form-control">
+                <label className="label">
+                  <span className="label-text">Thumbnail URL: </span>
+                </label>
+                <input
+                  name="thumbnailUrl"
+                  defaultValue={event.thumbnailUrl}
+                  type="url"
+                  className="input input-bordered"
+                />
+              </div>
+
+              <div className="form-control">
+                <label className="label">
+                  <span className="label-text">Description: </span>
+                </label>
+                <textarea
+                  name="description"
+                  defaultValue={event.description}
+                  className="textarea textarea-bordered h-24"
+                ></textarea>
+              </div>
+
+              <div className="modal-action">
+                <button
+                  type="button"
+                  className="btn btn-secondary btn-outline"
+                  onClick={() => setIsEditModalOpen(false)}
+                >
+                  Cancel
+                </button>
+                <button
+                  type="submit"
+                  className="btn btn-primary text-white"
+                  disabled={updateLoading}
+                >
+                  {updateLoading ? <Spinner /> : <FaSave className="mr-2" />}
+                  Update Event
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
                 </div>
               );
             })}
           </div>
         )}
       </div>
+      
     </div>
   );
 };

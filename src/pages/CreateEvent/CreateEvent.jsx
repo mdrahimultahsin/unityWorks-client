@@ -25,7 +25,7 @@ const CreateEvent = () => {
   const [showSuccess, setShowSuccess] = useState(false);
   const [imagePreview, setImagePreview] = useState("");
   const [eventDate, setEventDate] = useState(null);
-  console.log(eventDate);
+ 
   const eventTypes = [
     {value: "", label: "Select Event Type"},
     {value: "cleanup", label: "🌊 Cleanup Drive"},
@@ -34,10 +34,7 @@ const CreateEvent = () => {
     {value: "education", label: "📚 Educational Workshop"},
     {value: "healthcare", label: "🏥 Healthcare Camp"},
     {value: "food", label: "🍽️ Food Distribution"},
-    {value: "elderly", label: "👴 Elderly Care"},
-    {value: "animal", label: "🐾 Animal Welfare"},
-    {value: "disaster", label: "🚨 Disaster Relief"},
-    {value: "community", label: "🏘️ Community Building"},
+    {value: "awareness", label: "👴 Aware People"},
   ];
 
   const handleImageInputChange = (e) => {
