@@ -3,9 +3,7 @@ import DatePicker from "react-datepicker";
 import "react-datepicker/dist/react-datepicker.css";
 import {
   FaCalendarAlt,
-  FaUser,
   FaCheck,
-  FaSpinner,
   FaArrowLeft,
 } from "react-icons/fa";
 import {
@@ -25,10 +23,13 @@ const CreateEvent = () => {
   const [showSuccess, setShowSuccess] = useState(false);
   const [imagePreview, setImagePreview] = useState("");
   const [eventDate, setEventDate] = useState(null);
- 
+  const [title, setTitle] = useState("");
+  const [description,setDescription] = useState("")
+  const [titleErrorMsg, setTitleErrorMsg] = useState("");
+  const [descriptionErrorMsg, setDescriptionErrorMsg] = useState("");
   const eventTypes = [
     {value: "", label: "Select Event Type"},
-    {value: "cleanup", label: "🌊 Cleanup Drive"},
+    {value: "cleanup", label: "🌊 Clean up Drive"},
     {value: "plantation", label: "🌱 Tree Plantation"},
     {value: "donation", label: "❤️ Donation Drive"},
     {value: "education", label: "📚 Educational Workshop"},
@@ -51,7 +52,6 @@ const CreateEvent = () => {
     eventData.email = user.email;
     eventData.organizer = user.displayName;
     eventData.organizerPhoto = user?.photoURL;
-    
 
     // add event to db
     fetch(`${import.meta.env.VITE_apiURL}/add-event`, {
@@ -85,8 +85,9 @@ const CreateEvent = () => {
               Event Created Successfully!
             </h2>
             <p className="text-base-content/70 mb-6">
-              Your event has been created and will be visible to the upcomingEvents.
-              You'll be redirected to the upcoming events page shortly.
+              Your event has been created and will be visible to the
+              upcomingEvents. You'll be redirected to the upcoming events page
+              shortly.
             </p>
           </div>
         </div>
@@ -122,7 +123,11 @@ const CreateEvent = () => {
           <div className="bg-gradient-to-r from-primary to-secondary p-6">
             <div className="flex items-center gap-3 text-white">
               <div className="bg-white/20 p-2 rounded-full">
-                <img className="w-10 h-10 rounded-full object-cover" src={user?.photoURL} alt="" />
+                <img
+                  className="w-10 h-10 rounded-full object-cover"
+                  src={user?.photoURL}
+                  alt=""
+                />
               </div>
               <div>
                 <h3 className="font-bold">Creating as: {user?.email}</h3>
@@ -143,13 +148,29 @@ const CreateEvent = () => {
                       Event Title *
                     </span>
                   </label>
+
                   <input
                     type="text"
                     name="title"
+                    value={title}
+                    onChange={(e) => {
+                      const input = e.target.value;
+                      if (input.length <= 50) {
+                        setTitle(input);
+                      } else {
+                        setTitleErrorMsg("Title must not exceed 50 characters");
+                      }
+                    }}
                     placeholder="Enter a compelling event title"
                     className={`input input-lg w-full rounded-2xl border-2 transition-all duration-300 border-base-300 focus:border-primary`}
                     required
                   />
+                  <span className="text-right text-neutral block">
+                    {title.length}/50
+                  </span>
+                  {title.length>=50 && (
+                    <span className="text-red-500 text-sm">{titleErrorMsg}</span>
+                  )}
                 </div>
 
                 {/* Event Type */}
@@ -200,8 +221,8 @@ const CreateEvent = () => {
                   </label>
                   <div className="relative">
                     <DatePicker
-                    selected={eventDate}
-                    onChange={date=>setEventDate(date)}
+                      selected={eventDate}
+                      onChange={(date) => setEventDate(date)}
                       // selected={formData.eventDate}
                       // onChange={handleDateChange}
                       minDate={new Date(Date.now())}
@@ -264,9 +285,25 @@ const CreateEvent = () => {
                     name="description"
                     placeholder="Describe your event, its purpose, what participants can expect, and any requirements..."
                     rows={6}
+                    maxLength={1000}
+                    value={description}
+                    onChange={(e) => {
+                      const input = e.target.value;
+                      if (input.length <= 1000) {
+                        setDescription(input);
+                      } else {
+                        setDescriptionErrorMsg("Description must not exceed 1000 characters");
+                      }
+                    }}
                     className={`textarea textarea-lg w-full rounded-2xl border-2 transition-all duration-300 resize-none text-base-content border-base-300 focus:border-accent`}
                     required
                   />
+                  <span className="text-right text-neutral block">
+                    {description.length}/1000
+                  </span>
+                  {description.length>=1000 && (
+                    <span className="text-red-500 text-sm">{descriptionErrorMsg}</span>
+                  )}
                 </div>
               </div>
             </div>

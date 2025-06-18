@@ -25,7 +25,7 @@ const ManageEvents = () => {
   const [myEvents, setMyEvents] = useState([]);
   const [loading, setLoading] = useState(false);
   const [isEditModalOpen, setIsEditModalOpen] = useState(false);
-  const [updateLoading, setUpdateLoading] = useState(false);
+
   const [eventDate, setEventDate] = useState(null);
   const {user} = useAuth();
   useEffect(() => {
@@ -400,13 +400,8 @@ const ManageEvents = () => {
                             <button
                               type="submit"
                               className="btn btn-primary text-white"
-                              disabled={updateLoading}
                             >
-                              {updateLoading ? (
-                                <Spinner />
-                              ) : (
-                                <FaSave className="mr-2" />
-                              )}
+                              <FaSave className="mr-2" />
                               Update Event
                             </button>
                           </div>

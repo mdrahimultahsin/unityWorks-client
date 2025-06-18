@@ -1,4 +1,4 @@
-import React, {useState} from "react";
+import React, {useEffect, useRef, useState} from "react";
 import logo from "../assets/logo.png";
 import {BiMenu} from "react-icons/bi";
 import {CiLogout} from "react-icons/ci";
@@ -12,7 +12,12 @@ const Navbar = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(true);
   const {user, logoutUser} = useAuth();
   const navigate = useNavigate();
-
+  const [theme, setTheme] = useState(localStorage.getItem("theme") || "light");
+  useEffect(() => {
+    //theme toggle
+    document.documentElement.setAttribute("data-theme", theme);
+    localStorage.setItem("theme", theme);
+  }, [theme]);
   const toggleMobileMenu = () => {
     setIsMenuOpen(!isMenuOpen);
   };
@@ -137,7 +142,12 @@ const Navbar = () => {
         <div className="mr-6">
           <label className="swap swap-rotate">
             {/* this hidden checkbox controls the state */}
-            <input type="checkbox" className="theme-controller" value="dark" />
+            <input
+              type="checkbox"
+              className="theme-controller"
+              onChange={() => setTheme(theme === "light" ? "dark" : "light")}
+              checked={theme === "dark"}
+            />
 
             {/* sun icon */}
             <svg
