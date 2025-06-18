@@ -11,7 +11,7 @@ const UpcomingEvents = () => {
   const [filteredData, setFilteredData] = useState([]);
   const [searchText, setSearchText] = useState("");
   useEffect(() => {
-    if (searchText) {
+    if (searchText.length > 0) {
       setLoading(true);
       axios
         .get(`${import.meta.env.VITE_apiURL}/events?search=${searchText}`)
@@ -26,15 +26,20 @@ const UpcomingEvents = () => {
         setLoading(false);
       });
     }
+    setLoading(false);
   }, [searchText]);
   useEffect(() => {
-    setLoading(true);
-    axios
-      .get(`${import.meta.env.VITE_apiURL}/events?category=${selectedCategory}`)
-      .then((res) => {
-        setFilteredData(res.data);
-        setLoading(false);
-      });
+    if (selectedCategory) {
+      setLoading(true);
+      axios
+        .get(
+          `${import.meta.env.VITE_apiURL}/events?category=${selectedCategory}`
+        )
+        .then((res) => {
+          setFilteredData(res.data);
+          setLoading(false);
+        });
+    }
   }, [selectedCategory]);
   if (loading) {
     return <Spinner />;

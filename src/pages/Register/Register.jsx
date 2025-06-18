@@ -1,6 +1,6 @@
-import React, { useState} from "react";
+import React, {useState} from "react";
 import {FaEye, FaEyeSlash} from "react-icons/fa";
-import {Link, useNavigate} from "react-router";
+import {Link, useLocation, useNavigate} from "react-router";
 import google from "../../assets/google.png";
 
 import Swal from "sweetalert2";
@@ -11,7 +11,10 @@ import useAuth from "../../hooks/useAuth";
 const Register = () => {
   const [showPass, setShowPass] = useState(false);
   const {createUser, profileUpdate, loginWithGoogle} = useAuth();
-  const navigate = useNavigate()
+  const navigate = useNavigate();
+  const location = useLocation();
+  const {from} = location.state || {};
+ 
   const handleRegister = (e) => {
     e.preventDefault();
     const form = new FormData(e.target);
@@ -32,9 +35,8 @@ const Register = () => {
             title: "Successfully Registered",
             icon: "success",
           });
-          navigate("/")
+          navigate(from ? from : "/");
           e.target.reset();
-          
         });
       })
       .catch((error) => {
@@ -48,6 +50,7 @@ const Register = () => {
           title: "Successfully Registered",
           icon: "success",
         });
+        navigate(from ? from : "/");
       })
       .catch((error) => toast.error(error.message));
   };
