@@ -22,9 +22,7 @@ export const router = createBrowserRouter([
       },
       {
         path: "upcoming-events",
-        Component: UpcomingEvents,
-        loader: () => fetch(`${import.meta.env.VITE_apiURL}/events`),
-        hydrateFallbackElement: <Spinner />,
+        Component: UpcomingEvents
       },
       {
         path: "create-event",

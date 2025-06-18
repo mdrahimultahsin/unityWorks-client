@@ -23,7 +23,6 @@ const EventDetails = () => {
   const navigate = useNavigate();
   const {user} = useAuth();
   const {id} = useParams();
-  const [loading, setLoading] = useState(false);
   const handleJoinEvent = (eventId) => {
     axios
       .post(`${import.meta.env.VITE_apiURL}/join-event`, {
@@ -47,7 +46,6 @@ const EventDetails = () => {
       .then(() => {});
   };
   useEffect(() => {
-    setLoading(true);
     axios
       .get(`${import.meta.env.VITE_apiURL}/already-joined/${id}`, {
         headers: {
@@ -56,13 +54,9 @@ const EventDetails = () => {
       })
       .then((res) => {
         setJoinedStatus(res.data.isJoined);
-        setLoading(false);
       });
   }, [id, user]);
 
-  if (loading) {
-    return <Spinner />;
-  }
   return (
     <div className="min-h-screen bg-base-100">
       {/* Header with Back Button */}

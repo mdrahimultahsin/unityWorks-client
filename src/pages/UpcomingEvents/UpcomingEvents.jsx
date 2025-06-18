@@ -12,13 +12,19 @@ const UpcomingEvents = () => {
   const [searchText, setSearchText] = useState("");
   useEffect(() => {
     if (searchText) {
+      setLoading(true);
       axios
         .get(`${import.meta.env.VITE_apiURL}/events?search=${searchText}`)
-        .then((res) => setFilteredData(res.data));
+        .then((res) => {
+          setFilteredData(res.data);
+          setLoading(false);
+        });
     } else {
-      axios
-        .get(`${import.meta.env.VITE_apiURL}/events`)
-        .then((res) => setFilteredData(res.data));
+      setLoading(true);
+      axios.get(`${import.meta.env.VITE_apiURL}/events`).then((res) => {
+        setFilteredData(res.data);
+        setLoading(false);
+      });
     }
   }, [searchText]);
   useEffect(() => {
