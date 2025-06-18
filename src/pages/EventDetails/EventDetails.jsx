@@ -11,14 +11,19 @@ import {
   FiArrowLeft,
   FiCheckCircle,
 } from "react-icons/fi";
-import {useLoaderData, useNavigate} from "react-router";
+import {useLoaderData, useNavigate, useParams} from "react-router";
 import useAuth from "../../hooks/useAuth";
 import {toast} from "react-toastify";
+import {useEffect, useState} from "react";
+import Spinner from "../../components/Spinner";
 
 const EventDetails = () => {
   const eventData = useLoaderData();
+  const [joinedStatus, setJoinedStatus] = useState(false);
   const navigate = useNavigate();
   const {user} = useAuth();
+  const {id} = useParams();
+  const [loading, setLoading] = useState(false);
   const handleJoinEvent = (eventId) => {
     axios
       .post(`${import.meta.env.VITE_apiURL}/join-event`, {
@@ -34,12 +39,30 @@ const EventDetails = () => {
       .then((res) => {
         if (res.data.acknowledged) {
           toast.success("Joined an event");
+          setJoinedStatus(true);
         }
       });
     axios
       .patch(`${import.meta.env.VITE_apiURL}/join-event/${eventId}`)
       .then(() => {});
   };
+  useEffect(() => {
+    setLoading(true);
+    axios
+      .get(`${import.meta.env.VITE_apiURL}/already-joined/${id}`, {
+        headers: {
+          email: `${user.email}`,
+        },
+      })
+      .then((res) => {
+        setJoinedStatus(res.data.isJoined);
+        setLoading(false);
+      });
+  }, [id, user]);
+
+  if (loading) {
+    return <Spinner />;
+  }
   return (
     <div className="min-h-screen bg-base-100">
       {/* Header with Back Button */}
@@ -54,14 +77,6 @@ const EventDetails = () => {
         </div>
         <div className="navbar-center">
           <h1 className="text-lg font-bold font-heading">Event Details</h1>
-        </div>
-        <div className="navbar-end">
-          <button className="btn btn-ghost btn-circle">
-            <FiShare2 className="w-5 h-5" />
-          </button>
-          <button className="btn btn-ghost btn-circle">
-            <FiHeart className={`w-5 h-5`} />
-          </button>
         </div>
       </div>
 
@@ -193,14 +208,21 @@ const EventDetails = () => {
           </div>
         </div>
 
-        <div className=" p-4 bg-base-100 border-t border-base-200 md:relative md:border-t-0 md:bg-transparent md:p-0 ">
+        <div className="p-4 bg-base-100 border-t border-base-200 md:relative md:border-t-0 md:bg-transparent md:p-0">
           <div className="max-w-4xl mx-auto">
             <button
               onClick={() => handleJoinEvent(eventData._id)}
-              className="btn btn-primary rounded-full text-white btn-lg w-full"
+              className="btn btn-primary rounded-full text-white btn-lg w-full cursor-pointer
+    disabled:cursor-not-allowed disabled:opacity-50 disabled:bg-base-300 disabled:text-base-content/50"
+              disabled={joinedStatus}
+              title={
+                joinedStatus
+                  ? "You've already joined this event"
+                  : "Join this event to participate"
+              }
             >
               <FiUsers className="w-5 h-5" />
-              Join Event
+              {joinedStatus ? "Already Joined" : "Join Event"}
             </button>
           </div>
         </div>
