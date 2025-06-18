@@ -1,20 +1,38 @@
-import {useState} from "react";
-import {
-  FiCalendar,
-  FiMapPin,
-  FiUsers,
-  FiClock,
-  FiTag,
-  FiUser,
-  FiDollarSign,
-} from "react-icons/fi";
-import {Link, useLoaderData} from "react-router";
+import axios from "axios";
+import {useEffect, useState} from "react";
+import {FiCalendar, FiMapPin, FiUsers, FiTag, FiUser} from "react-icons/fi";
+import {Link} from "react-router";
+import Spinner from "../../components/Spinner";
+import {FaSearch} from "react-icons/fa";
 
 const UpcomingEvents = () => {
-  const [selectedCategory, setSelectedCategory] = useState("All");
-
-  const eventsData = useLoaderData();
-
+  const [selectedCategory, setSelectedCategory] = useState("all");
+  const [loading, setLoading] = useState(false);
+  const [filteredData, setFilteredData] = useState([]);
+  const [searchText, setSearchText] = useState("");
+  useEffect(() => {
+    if (searchText) {
+      axios
+        .get(`${import.meta.env.VITE_apiURL}/events?search=${searchText}`)
+        .then((res) => setFilteredData(res.data));
+    } else {
+      axios
+        .get(`${import.meta.env.VITE_apiURL}/events`)
+        .then((res) => setFilteredData(res.data));
+    }
+  }, [searchText]);
+  useEffect(() => {
+    setLoading(true);
+    axios
+      .get(`${import.meta.env.VITE_apiURL}/events?category=${selectedCategory}`)
+      .then((res) => {
+        setFilteredData(res.data);
+        setLoading(false);
+      });
+  }, [selectedCategory]);
+  if (loading) {
+    return <Spinner />;
+  }
   return (
     <div className="min-h-screen bg-base-100 p-4 md:p-8">
       <div className="max-w-7xl mx-auto">
@@ -30,42 +48,68 @@ const UpcomingEvents = () => {
           <div className="stats shadow mt-6">
             <div className="stat">
               <div className="stat-title">Total Events</div>
-              <div className="stat-value text-primary">{eventsData.length}</div>
+              <div className="stat-value text-primary">
+                {filteredData.length}
+              </div>
               <div className="stat-desc">Upcoming events available</div>
             </div>
           </div>
         </div>
+        <div className="flex flex-col md:flex-row md:items-end gap-4 mb-8">
+          {/* Search Input */}
+          <div className="form-control w-full md:flex-1">
+            <label className="label">
+              <span className="label-text font-semibold">Search</span>
+            </label>
+            <div className="relative">
+              <input
+                type="text"
+                placeholder="Search events..."
+                value={searchText}
+                onChange={(e) => setSearchText(e.target.value)}
+                className="input input-bordered w-full pr-10"
+              />
+              <FaSearch className="absolute right-3 top-1/2 -translate-y-1/2 text-base-content/60" />
+            </div>
+          </div>
 
-        {/* Filters */}
-        <div className="flex flex-wrap gap-4 mb-8 justify-center">
-          <div className="form-control">
+          {/* Category Filter */}
+          <div className="form-control w-full md:w-72">
             <label className="label">
               <span className="label-text font-semibold">Category</span>
             </label>
             <select
-              className="select select-bordered w-full max-w-xs"
+              className="select select-bordered w-full"
               value={selectedCategory}
               onChange={(e) => setSelectedCategory(e.target.value)}
             >
-              <option value="All">All</option>
+              <option value="all">All</option>
+              <option value="cleanup">Cleanup</option>
+              <option value="plantation">Plantation</option>
+              <option value="donation">Donation</option>
+              <option value="healthcare">Healthcare</option>
+              <option value="food">Food Donation</option>
+              <option value="education">Education</option>
+              <option value="awareness">Awareness</option>
             </select>
           </div>
         </div>
 
         {/* Events Grid */}
-        {eventsData.length === 0 ? (
+        {filteredData.length === 0 ? (
           <div className="text-center py-16">
             <div className="text-6xl mb-4">📅</div>
             <h3 className="text-2xl font-bold text-base-content mb-2">
-              No upcoming events found
+              No events found
             </h3>
             <p className="text-base-content/70">
-              Try adjusting your filters or check back later for new events.
+              No events match your selection right now. Please try a different
+              category.
             </p>
           </div>
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-            {eventsData.map((event) => (
+            {filteredData.map((event) => (
               <div
                 key={event._id}
                 className="card bg-base-100 shadow-xl hover:shadow-2xl transition-all duration-300 border border-base-200"
