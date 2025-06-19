@@ -116,9 +116,9 @@ const Navbar = () => {
         {/* App Logo/Name */}
         <Link
           to="/"
-          className="cursor-pointer text-2xl font-bold  flex items-center font-heading"
+          className="cursor-pointer text-xl md:text-2xl font-bold  flex items-center font-heading"
         >
-          <img className="w-12" src={logo} alt="" />
+          <img className="w-10 md:w-12" src={logo} alt="" />
           UnityWorks
         </Link>
       </div>
