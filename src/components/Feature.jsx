@@ -1,5 +1,5 @@
 import React from 'react';
-import { FaBullseye, FaCalendarAlt, FaGlobe, FaHandsHelping, FaLeaf, FaUser } from 'react-icons/fa';
+import {  FaCalendarAlt,  FaHandsHelping, FaLeaf } from 'react-icons/fa';
 
 const Feature = () => {
         const features = [

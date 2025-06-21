@@ -11,7 +11,7 @@ import EventDetails from "../pages/EventDetails/EventDetails";
 import JoinedEvents from "../pages/JoinedEvents/JoinedEvents";
 import ManageEvents from "../pages/ManageEvents/ManageEvents";
 
-export const router = createBrowserRouter([
+const router = createBrowserRouter([
   {
     path: "/",
     Component: RootLayout,
@@ -69,4 +69,7 @@ export const router = createBrowserRouter([
       },
     ],
   },
+ 
 ]);
+
+export default router;
