@@ -1,7 +1,6 @@
 import logo from "../assets/logo.png";
 import {
   FaFacebookF,
-  FaTwitter,
   FaInstagram,
   FaLinkedinIn,
   FaYoutube,
@@ -9,14 +8,9 @@ import {
   FaPhone,
   FaMapMarkerAlt,
   FaHeart,
-  FaLeaf,
-  FaUsers,
-  FaCalendarAlt,
   FaGlobe,
-  FaShieldAlt,
   FaQuestionCircle,
   FaNewspaper,
-  FaHandsHelping,
   FaArrowUp,
 } from "react-icons/fa";
 import {useState, useEffect} from "react";
@@ -39,10 +33,10 @@ const Footer = () => {
 
   const footerLinks = {
     platform: [
-      {name: "Discover Events", href: "/events"},
+      {name: "Discover Events", href: "/upcoming-events"},
       {name: "Create Event", href: "/create-event"},
       {name: "Manage Events", href: "/manage-events"},
-      {name: "Join Event", href: "/join-event"},
+      {name: "Join Event", href: "/joined-events"},
     ],
     company: [
       {name: "About Us", href: "#"},
@@ -87,11 +81,11 @@ const Footer = () => {
                 <div className="space-y-3 mb-6">
                   <div className="flex items-center gap-3 text-base-content/70">
                     <FaMapMarkerAlt className="text-primary" />
-                    <span>123 Community Street, Impact City, IC 12345</span>
+                    <span>123 Street, Impact City, Bangladesh</span>
                   </div>
                   <div className="flex items-center gap-3 text-base-content/70">
                     <FaPhone className="text-primary" />
-                    <span>+1 (555) 123-4567</span>
+                    <span>+1 123-123-4567</span>
                   </div>
                   <div className="flex items-center gap-3 text-base-content/70">
                     <FaEnvelope className="text-primary" />
@@ -190,13 +184,13 @@ const Footer = () => {
           <div className="container mx-auto px-4">
             <div className="flex flex-col md:flex-row justify-between items-center gap-4">
               <div className="flex items-center gap-2 text-base-content/70">
-                <span>© 2024 CommunityHub. Made with</span>
+                <span>© 2024 UnityWorks. Made with</span>
                 <FaHeart className="text-red-500 animate-pulse" />
                 <span>for a better world.</span>
               </div>
 
               <div className="flex items-center gap-6 text-sm text-base-content/70">
-                <span>🌍 Available in 50+ countries</span>
+              
                 <span>🔒 Your data is secure</span>
                 <span>♿ Accessibility friendly</span>
               </div>
