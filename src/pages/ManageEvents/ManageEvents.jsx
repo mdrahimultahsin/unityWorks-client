@@ -25,7 +25,7 @@ const ManageEvents = () => {
   const [myEvents, setMyEvents] = useState([]);
   const [loading, setLoading] = useState(false);
   const [isEditModalOpen, setIsEditModalOpen] = useState(false);
-
+  const [modalData, setModalData] = useState({});
   const [eventDate, setEventDate] = useState(null);
   const {user} = useAuth();
   useEffect(() => {
@@ -43,22 +43,28 @@ const ManageEvents = () => {
     e.preventDefault();
     const form = new FormData(e.target);
     const updateEventData = Object.fromEntries(form);
-    updateEventData.eventDate = eventDate.toLocaleDateString("en-US", {
-      year: "numeric",
-      month: "long",
-      day: "numeric",
-    });
+    const eventData = {
+      ...updateEventData,
+
+      eventDate: eventDate?.toISOString(),
+    };
+
     axios
-      .patch(
-        `${import.meta.env.VITE_apiURL}/events/${eventId}`,
-        updateEventData
-      )
+      .patch(`${import.meta.env.VITE_apiURL}/events/${eventId}`, eventData)
       .then((res) => {
         if (res.data.modifiedCount) {
           setIsEditModalOpen(false);
           toast.success("Event Updated Successfully");
+          setMyEvents((prev) =>
+            prev.map((event) =>
+              event._id === eventId ? {...event, ...eventData} : event
+            )
+          );
         }
       });
+  };
+  const handleShowModalData = (id) => {
+    setModalData(myEvents.find((event) => event._id === id));
   };
   //Delete Event
   const handleDeleteEvent = (eventId) => {
@@ -81,6 +87,9 @@ const ManageEvents = () => {
                 text: "Your file has been deleted.",
                 icon: "success",
               });
+              setMyEvents((myEvents) =>
+                myEvents.filter((event) => event._id !== eventId)
+              );
             }
           });
       }
@@ -121,41 +130,7 @@ const ManageEvents = () => {
         </Link>
       </div>
 
-      {/* Search and Filter */}
-      <div className="flex flex-col md:flex-row gap-4 mb-6">
-        <div className="form-control flex-1">
-          <div className="input-group relative">
-            <span>
-              <FaSearch className="w-4 h-4 absolute z-10 right-5 top-3" />
-            </span>
-            <input
-              type="text"
-              placeholder="Search events..."
-              className="input input-bordered w-full"
-            />
-          </div>
-        </div>
-
-        <div className="form-control">
-          <div className="input-group rea">
-            <select className="select select-bordered">
-              <option value="all">All Events</option>
-              <option value="upcoming">Upcoming</option>
-              <option value="past">Past Events</option>
-              {myEvents
-                .map((event) => event.eventType)
-                .filter(
-                  (type, index, arr) => type && arr.indexOf(type) === index
-                )
-                .map((type) => (
-                  <option key={type} value={type.toLowerCase()}>
-                    {type}
-                  </option>
-                ))}
-            </select>
-          </div>
-        </div>
-      </div>
+      
 
       <div className="text-center py-10">
         {myEvents.length === 0 ? (
@@ -229,7 +204,17 @@ const ManageEvents = () => {
                     <div className="space-y-2 mb-4">
                       <div className="flex items-center text-sm text-base-content/70">
                         <FaCalendarAlt className="w-4 h-4 mr-2 text-primary flex-shrink-0" />
-                        <span>{event.eventDate}</span>
+                        <span>
+                          {new Date(event.eventDate).toLocaleDateString(
+                            "en-US",
+                            {
+                              weekday: "short",
+                              year: "numeric",
+                              month: "short",
+                              day: "numeric",
+                            }
+                          )}
+                        </span>
                       </div>
 
                       <div className="flex items-center text-sm text-base-content/70">
@@ -240,7 +225,7 @@ const ManageEvents = () => {
                       {event.participant && (
                         <div className="flex items-center text-sm text-base-content/70">
                           <FaUsers className="w-4 h-4 mr-2 text-primary flex-shrink-0" />
-                          <span>{event.participant} participants</span>
+                          <span>{event.participant || 0} participants</span>
                         </div>
                       )}
                     </div>
@@ -264,6 +249,7 @@ const ManageEvents = () => {
                         <button
                           onClick={() => {
                             setIsEditModalOpen(true);
+                            handleShowModalData(event._id);
                             setEventDate(new Date(event.eventDate));
                           }}
                           className="btn btn-sm btn-primary text-white"
@@ -304,7 +290,7 @@ const ManageEvents = () => {
                             <input
                               type="text"
                               name="title"
-                              defaultValue={event.title}
+                              defaultValue={modalData?.title}
                               className="input input-bordered"
                               required
                             />
@@ -317,7 +303,7 @@ const ManageEvents = () => {
                             <select
                               name="eventType"
                               className="select select-bordered"
-                              defaultValue={event.eventType}
+                              defaultValue={modalData?.eventType}
                               required
                             >
                               <option value="">Select Type</option>
@@ -338,7 +324,7 @@ const ManageEvents = () => {
                             <input
                               name="location"
                               type="text"
-                              defaultValue={event.location}
+                              defaultValue={modalData?.location}
                               className="input input-bordered"
                               required
                             />
@@ -351,6 +337,7 @@ const ManageEvents = () => {
                                 <DatePicker
                                   selected={eventDate}
                                   value={eventDate}
+                                  
                                   onChange={(date) => setEventDate(date)}
                                   minDate={new Date(Date.now())}
                                   dateFormat="MMMM d, yyyy"
@@ -372,7 +359,7 @@ const ManageEvents = () => {
                             </label>
                             <input
                               name="thumbnailUrl"
-                              defaultValue={event.thumbnailUrl}
+                              defaultValue={modalData?.thumbnailUrl}
                               type="url"
                               className="input input-bordered"
                             />
@@ -384,7 +371,7 @@ const ManageEvents = () => {
                             </label>
                             <textarea
                               name="description"
-                              defaultValue={event.description}
+                              defaultValue={modalData?.description}
                               className="textarea textarea-bordered h-24"
                             ></textarea>
                           </div>

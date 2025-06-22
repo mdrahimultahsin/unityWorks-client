@@ -1,6 +1,14 @@
 import axios from "axios";
 import {useEffect, useState} from "react";
-import {FiCalendar, FiMapPin, FiUsers, FiTag, FiUser, FiFilter, FiX} from "react-icons/fi";
+import {
+  FiCalendar,
+  FiMapPin,
+  FiUsers,
+  FiTag,
+  FiUser,
+  FiFilter,
+  FiX,
+} from "react-icons/fi";
 import {Link} from "react-router";
 import Spinner from "../../components/Spinner";
 import {FaSearch} from "react-icons/fa";
@@ -73,7 +81,9 @@ const UpcomingEvents = () => {
             <div className="p-2 bg-primary/20 rounded-xl">
               <FiFilter className="text-primary text-xl" />
             </div>
-            <h2 className="text-xl font-bold text-base-content font-heading">Search & Filter Events</h2>
+            <h2 className="text-xl font-bold text-base-content font-heading">
+              Search & Filter Events
+            </h2>
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
@@ -104,7 +114,9 @@ const UpcomingEvents = () => {
               {searchText && (
                 <div className="text-xs text-base-content/60 flex items-center gap-1">
                   <span>Searching for:</span>
-                  <span className="font-semibold text-primary">"{searchText}"</span>
+                  <span className="font-semibold text-primary">
+                    "{searchText}"
+                  </span>
                 </div>
               )}
             </div>
@@ -130,13 +142,14 @@ const UpcomingEvents = () => {
                   <option value="education">📚 Education</option>
                   <option value="awareness">📢 Awareness</option>
                 </select>
-               
               </div>
               {selectedCategory !== "all" && (
                 <div className="flex items-center justify-between">
                   <div className="text-xs text-base-content/60 flex items-center gap-1">
                     <span>Filtered by:</span>
-                    <span className="font-semibold text-secondary capitalize">{selectedCategory}</span>
+                    <span className="font-semibold text-secondary capitalize">
+                      {selectedCategory}
+                    </span>
                   </div>
                   <button
                     onClick={() => setSelectedCategory("all")}
@@ -155,16 +168,19 @@ const UpcomingEvents = () => {
               <div className="flex items-center gap-2">
                 <div className="w-2 h-2 bg-primary rounded-full animate-pulse"></div>
                 <span>
-                  Showing <span className="font-bold text-primary">{filteredData.length}</span> events
+                  Showing{" "}
+                  <span className="font-bold text-primary">
+                    {filteredData.length}
+                  </span>{" "}
+                  events
                 </span>
               </div>
               {(searchText || selectedCategory !== "all") && (
                 <div className="flex items-center gap-2">
-                  
                   <button
                     onClick={() => {
-                      setSearchText("")
-                      setSelectedCategory("all")
+                      setSearchText("");
+                      setSelectedCategory("all");
                     }}
                     className="text-xs bg-base-content/10 hover:bg-base-content/20 px-2 py-1 rounded-full transition-colors duration-200"
                   >
@@ -227,7 +243,14 @@ const UpcomingEvents = () => {
                     {/* Date and Time */}
                     <div className="flex items-center gap-2 text-sm">
                       <FiCalendar className="w-4 h-4 text-primary" />
-                      <span className="font-medium">{event.eventDate}</span>
+                      <span className="font-medium">
+                        {new Date(event.eventDate).toLocaleDateString("en-US", {
+                          weekday: "short", 
+                          year: "numeric",
+                          month: "short", 
+                          day: "numeric", 
+                        })}
+                      </span>
                     </div>
 
                     {/* Location */}
@@ -245,7 +268,7 @@ const UpcomingEvents = () => {
                     {/* Attendees */}
                     <div className="flex items-center gap-2 text-sm">
                       <FiUsers className="w-4 h-4 text-primary" />
-                      <span>{event.participant} Participate</span>
+                      <span>{event.participant || 0} Participate</span>
                     </div>
                   </div>
 

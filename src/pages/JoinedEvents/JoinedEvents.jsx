@@ -78,7 +78,15 @@ const JoinedEvents = () => {
                   {/* Date */}
                   <div className="flex items-center text-sm text-base-content/70">
                     <FaCalendarAlt className="w-4 h-4 mr-2 text-primary flex-shrink-0" />
-                    <span>{event.eventDate}</span>
+                    <span>
+                      {" "}
+                      {new Date(event.eventDate).toLocaleDateString("en-US", {
+                        
+                        year: "numeric",
+                        month: "short",
+                        day: "numeric",
+                      })}
+                    </span>
                   </div>
 
                   {/* Joined Date */}

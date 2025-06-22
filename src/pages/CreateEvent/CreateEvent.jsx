@@ -1,11 +1,7 @@
 import {useState} from "react";
 import DatePicker from "react-datepicker";
 import "react-datepicker/dist/react-datepicker.css";
-import {
-  FaCalendarAlt,
-  FaCheck,
-  FaArrowLeft,
-} from "react-icons/fa";
+import {FaCalendarAlt, FaCheck, FaArrowLeft} from "react-icons/fa";
 import {
   FiUpload,
   FiMapPin,
@@ -24,7 +20,7 @@ const CreateEvent = () => {
   const [imagePreview, setImagePreview] = useState("");
   const [eventDate, setEventDate] = useState(null);
   const [title, setTitle] = useState("");
-  const [description,setDescription] = useState("")
+  const [description, setDescription] = useState("");
   const [titleErrorMsg, setTitleErrorMsg] = useState("");
   const [descriptionErrorMsg, setDescriptionErrorMsg] = useState("");
   const eventTypes = [
@@ -46,13 +42,19 @@ const CreateEvent = () => {
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    const form = e.target;
-    const formData = new FormData(form);
-    const eventData = Object.fromEntries(formData);
-    eventData.email = user.email;
-    eventData.organizer = user.displayName;
-    eventData.organizerPhoto = user?.photoURL;
 
+    const form = new FormData(e.target);
+    const formData = Object.fromEntries(form);
+    const eventData = {
+      ...formData,
+      
+      eventDate: eventDate?.toISOString(),
+      email: user.email,
+      organizer: user.displayName,
+      organizerPhoto: user?.photoURL,
+    };
+    
+    console.log(eventData);
     // add event to db
     fetch(`${import.meta.env.VITE_apiURL}/add-event`, {
       method: "POST",
@@ -168,8 +170,10 @@ const CreateEvent = () => {
                   <span className="text-right text-neutral block">
                     {title.length}/50
                   </span>
-                  {title.length>=50 && (
-                    <span className="text-red-500 text-sm">{titleErrorMsg}</span>
+                  {title.length >= 50 && (
+                    <span className="text-red-500 text-sm">
+                      {titleErrorMsg}
+                    </span>
                   )}
                 </div>
 
@@ -292,7 +296,9 @@ const CreateEvent = () => {
                       if (input.length <= 1000) {
                         setDescription(input);
                       } else {
-                        setDescriptionErrorMsg("Description must not exceed 1000 characters");
+                        setDescriptionErrorMsg(
+                          "Description must not exceed 1000 characters"
+                        );
                       }
                     }}
                     className={`textarea textarea-lg w-full rounded-2xl border-2 transition-all duration-300 resize-none text-base-content border-base-300 focus:border-accent`}
@@ -301,8 +307,10 @@ const CreateEvent = () => {
                   <span className="text-right text-neutral block">
                     {description.length}/1000
                   </span>
-                  {description.length>=1000 && (
-                    <span className="text-red-500 text-sm">{descriptionErrorMsg}</span>
+                  {description.length >= 1000 && (
+                    <span className="text-red-500 text-sm">
+                      {descriptionErrorMsg}
+                    </span>
                   )}
                 </div>
               </div>
