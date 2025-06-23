@@ -31,7 +31,11 @@ const ManageEvents = () => {
   useEffect(() => {
     setLoading(true);
     axios
-      .get(`${import.meta.env.VITE_apiURL}/events?email=${user.email}`)
+      .get(`${import.meta.env.VITE_apiURL}/myEvents?email=${user.email}`, {
+        headers: {
+          authorization: `Bearer ${user?.accessToken}`,
+        },
+      })
       .then((res) => {
         setMyEvents(res.data);
         setLoading(false);
@@ -50,7 +54,12 @@ const ManageEvents = () => {
     };
 
     axios
-      .patch(`${import.meta.env.VITE_apiURL}/events/${eventId}`, eventData)
+      .patch(`${import.meta.env.VITE_apiURL}/events/${eventId}`, eventData, {
+        headers: {
+          authorization: `Bearer ${user.accessToken}`,
+          email: `${user?.email}`,
+        },
+      })
       .then((res) => {
         if (res.data.modifiedCount) {
           setIsEditModalOpen(false);
@@ -79,7 +88,12 @@ const ManageEvents = () => {
     }).then((result) => {
       if (result.isConfirmed) {
         axios
-          .delete(`${import.meta.env.VITE_apiURL}/events/${eventId}`)
+          .delete(`${import.meta.env.VITE_apiURL}/events/${eventId}`, {
+            headers: {
+              authorization: `Bearer ${user?.accessToken}`,
+              email: user?.email,
+            },
+          })
           .then((res) => {
             if (res.data.deletedCount) {
               Swal.fire({
@@ -95,13 +109,6 @@ const ManageEvents = () => {
       }
     });
   };
-  // Get unique event types for filter
-  //   const eventTypes = [
-  //     "all",
-  //     "upcoming",
-  //     "past",
-  //     ...new Set(myEvents.map((event) => event.eventType?.toLowerCase())),
-  //   ];
 
   // Loading state
   if (loading) {
@@ -129,8 +136,6 @@ const ManageEvents = () => {
           Create New Event
         </Link>
       </div>
-
-      
 
       <div className="text-center py-10">
         {myEvents.length === 0 ? (
@@ -337,7 +342,6 @@ const ManageEvents = () => {
                                 <DatePicker
                                   selected={eventDate}
                                   value={eventDate}
-                                  
                                   onChange={(date) => setEventDate(date)}
                                   minDate={new Date(Date.now())}
                                   dateFormat="MMMM d, yyyy"

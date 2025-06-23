@@ -39,8 +39,7 @@ const router = createBrowserRouter([
             <EventDetails />
           </PrivateRoute>
         ),
-        loader: ({params}) =>
-          fetch(`${import.meta.env.VITE_apiURL}/view-event/${params.id}`),
+        
         hydrateFallbackElement: <Spinner />,
       },
       {

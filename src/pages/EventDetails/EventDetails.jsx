@@ -6,23 +6,42 @@ import {
   FiMail,
   FiTag,
   FiUsers,
-  FiShare2,
-  FiHeart,
   FiArrowLeft,
-  FiCheckCircle,
 } from "react-icons/fi";
-import {useLoaderData, useNavigate, useParams} from "react-router";
+import {useNavigate, useParams} from "react-router";
 import useAuth from "../../hooks/useAuth";
 import {toast} from "react-toastify";
 import {useEffect, useState} from "react";
 import Spinner from "../../components/Spinner";
 
 const EventDetails = () => {
-  const eventData = useLoaderData();
+  const [eventData, setEventData] = useState({});
   const [joinedStatus, setJoinedStatus] = useState(false);
+  const [loading, setLoading] = useState(false);
   const navigate = useNavigate();
   const {user} = useAuth();
   const {id} = useParams();
+  const params = useParams();
+
+  useEffect(() => {
+    setLoading(true);
+    fetch(`${import.meta.env.VITE_apiURL}/view-event/${params.id}`, {
+      headers: {
+        authorization: `Bearer ${user?.accessToken}`,
+        email: `${user?.email}`,
+      },
+    })
+      .then((res) => res.json())
+      .then((data) => {
+        setEventData(data);
+        setLoading(false);
+      })
+      .catch(() => {
+        toast.error("Failed to load event data");
+        setLoading(false);
+      });
+  }, [params, user]);
+
   const handleJoinEvent = (eventId) => {
     axios
       .post(`${import.meta.env.VITE_apiURL}/join-event`, {
@@ -56,7 +75,9 @@ const EventDetails = () => {
         setJoinedStatus(res.data.isJoined);
       });
   }, [id, user]);
-
+  if (loading) {
+    return <Spinner />;
+  }
   return (
     <div className="min-h-screen bg-base-100">
       {/* Header with Back Button */}

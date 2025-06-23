@@ -20,7 +20,11 @@ const JoinedEvents = () => {
   useEffect(() => {
     setLoading(true);
     axios
-      .get(`${import.meta.env.VITE_apiURL}/joined-events?email=${user.email}`)
+      .get(`${import.meta.env.VITE_apiURL}/joined-events?email=${user.email}`, {
+        headers: {
+          authorization: `Bearer ${user?.accessToken}`,
+        },
+      })
       .then((res) => {
         setLoading(false);
         setJoinedEvents(res.data);
@@ -81,7 +85,6 @@ const JoinedEvents = () => {
                     <span>
                       {" "}
                       {new Date(event.eventDate).toLocaleDateString("en-US", {
-                        
                         year: "numeric",
                         month: "short",
                         day: "numeric",

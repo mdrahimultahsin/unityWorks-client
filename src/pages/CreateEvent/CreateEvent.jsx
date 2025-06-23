@@ -47,19 +47,20 @@ const CreateEvent = () => {
     const formData = Object.fromEntries(form);
     const eventData = {
       ...formData,
-      
+
       eventDate: eventDate?.toISOString(),
       email: user.email,
       organizer: user.displayName,
       organizerPhoto: user?.photoURL,
     };
-    
+
     console.log(eventData);
     // add event to db
     fetch(`${import.meta.env.VITE_apiURL}/add-event`, {
       method: "POST",
       headers: {
         "content-type": "application/json",
+        authorization: `Bearer ${user?.accessToken}`,
       },
       body: JSON.stringify(eventData),
     })
