@@ -6,7 +6,6 @@ import {
   FaTrash,
   FaEye,
   FaPlus,
-  FaSearch,
   FaCalendarAlt,
   FaMapMarkerAlt,
   FaUsers,
@@ -72,9 +71,7 @@ const ManageEvents = () => {
         }
       });
   };
-  const handleShowModalData = (id) => {
-    setModalData(myEvents.find((event) => event._id === id));
-  };
+  
   //Delete Event
   const handleDeleteEvent = (eventId) => {
     Swal.fire({
