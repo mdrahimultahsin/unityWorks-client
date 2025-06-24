@@ -253,8 +253,9 @@ const ManageEvents = () => {
                         </Link>
                         <button
                           onClick={() => {
+                            setModalData(event);
                             setIsEditModalOpen(true);
-                            handleShowModalData(event._id);
+                           
                             setEventDate(new Date(event.eventDate));
                           }}
                           className="btn btn-sm btn-primary text-white"
@@ -271,7 +272,12 @@ const ManageEvents = () => {
                     </div>
                   </div>
                   {/* Edit Event Modal */}
-                  {isEditModalOpen && (
+                  
+                </div>
+              );
+            })}
+
+            {isEditModalOpen && (
                     <div className="modal modal-open">
                       <div className="modal-box w-11/12 max-w-2xl">
                         <div className="flex justify-between items-center mb-4">
@@ -285,7 +291,7 @@ const ManageEvents = () => {
                         </div>
 
                         <form
-                          onSubmit={(e) => handleUpdateEvent(e, event._id)}
+                          onSubmit={(e) => handleUpdateEvent(e, modalData._id)}
                           className="space-y-4"
                         >
                           <div className="form-control">
@@ -400,9 +406,6 @@ const ManageEvents = () => {
                       </div>
                     </div>
                   )}
-                </div>
-              );
-            })}
           </div>
         )}
       </div>
