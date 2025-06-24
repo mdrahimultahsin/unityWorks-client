@@ -10,6 +10,7 @@ import Spinner from "../components/Spinner";
 import EventDetails from "../pages/EventDetails/EventDetails";
 import JoinedEvents from "../pages/JoinedEvents/JoinedEvents";
 import ManageEvents from "../pages/ManageEvents/ManageEvents";
+import ErrorPage from "../pages/ErrorPage/ErrorPage";
 
 const router = createBrowserRouter([
   {
@@ -66,6 +67,10 @@ const router = createBrowserRouter([
         path: "login",
         Component: Login,
       },
+      {
+        path:"/*",
+        Component:ErrorPage
+      }
     ],
   },
  
