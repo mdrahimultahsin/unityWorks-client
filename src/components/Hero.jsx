@@ -1,7 +1,9 @@
 import { FiArrowRight, FiUsers, FiTrendingUp, FiHeart } from "react-icons/fi"
 import { FaBullseye, FaChartLine, FaStar, FaLeaf, FaHandsHelping } from "react-icons/fa"
 import heroImg from "../assets/hero.avif"
+import { useNavigate } from "react-router"
 const Hero = () => {
+  const navigate = useNavigate()
   return (
     <div className="relative min-h-screen w-full overflow-hidden bg-gradient-to-br from-base-100 via-base-200 to-base-300">
       
@@ -87,7 +89,7 @@ const Hero = () => {
 
            
               <div className="flex flex-col sm:flex-row gap-4 pt-4">
-                <button className="btn btn-primary text-white btn-lg group relative overflow-hidden font-bold px-8 py-4 rounded-2xl shadow-2xl hover:shadow-primary/25 transition-all duration-300 hover:scale-105 font-primary">
+                <button onClick={()=>navigate("/upcoming-events")} className="btn btn-primary text-white btn-lg group relative overflow-hidden font-bold px-8 py-4 rounded-2xl shadow-2xl hover:shadow-primary/25 transition-all duration-300 hover:scale-105 font-primary">
                   <span className="relative z-10 flex items-center justify-center gap-3 text-lg">
                     Explore Events
                     <FiArrowRight className="group-hover:translate-x-2 transition-transform duration-300" />
@@ -95,7 +97,7 @@ const Hero = () => {
                   <div className="absolute inset-0 bg-gradient-to-r from-white/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
                 </button>
 
-                <button className="btn btn-outline btn-lg group bg-base-content/5 backdrop-blur-xl border-base-content/20 text-base-content hover:bg-base-content/10 transition-all duration-300 hover:scale-105 font-primary">
+                <button onClick={()=>navigate("/create-event")} className="btn btn-outline btn-lg group bg-base-content/5 backdrop-blur-xl border-base-content/20 text-base-content hover:bg-base-content/10 transition-all duration-300 hover:scale-105 font-primary">
                   <span className="flex items-center justify-center gap-3 text-lg">
                     <FaHandsHelping className="group-hover:scale-110 transition-transform duration-300" />
                     Create Event
