@@ -178,7 +178,7 @@ const Navbar = () => {
               className="relative group btn w-12 btn-ghost btn-circle avatar text-white"
             >
               {/* Avatar Image */}
-              <div className="rounded-full ring-2 ring-blue-200 hover:ring-blue-400 transition-all p-1">
+              <div className="rounded-full ring-2 ring-blue-200 hover:ring-blue-400 transition-all ">
                 <img
                   alt={user?.displayName || "User"}
                   src={user?.photoURL}
