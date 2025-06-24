@@ -1,12 +1,63 @@
-# React + Vite
+# UnityWorks Client (Frontend)
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A React-based platform for discovering, creating, and joining social development events like road cleaning and tree plantations.
 
-Currently, two official plugins are available:
+## Live URL
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+Deployed at: `https://unityworks-da908.web.app/`
 
-## Expanding the ESLint configuration
+---
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Features
+
+* Firebase Authentication (Email/Password & Google Login)
+* Route protection
+* Fully responsive layout for mobile, tablet, and desktop
+* Private Routes for creating, managing, and viewing joined events
+* Event search and filter using backend MongoDB query
+* Eye-friendly UI using TailwindCSS and DaisyUI
+* Date validation using `react-datepicker`
+* Theme toggler (Light/Dark mode)
+* Toast & Alert feedback (toastlify, SweetAlert2)
+
+---
+
+## Pages & Routes
+
+### Public Routes:
+
+* `/` - Home page (Banner, Features, Gallery, Newsletter)
+* `/login` - User Login
+* `/register` - User Registration
+* `/upcoming-events` - View all future events
+
+### Private Routes:
+
+* `/create-event` - Form to create new event
+* `/view-event/:id` - Single event details with join functionality
+* `/joined-events` - Events user has joined
+* `/manage-events` - Events created by the user
+
+---
+
+## Tech Stack & Packages
+
+* **React**
+* **React Router DOM**
+* **Firebase** (Auth)
+* **Axios**
+* **Tailwind CSS**
+* **DaisyUI**
+* **Toastlify**(Alerts)
+* **SweetAlert2** (Success)
+* **React Icons**
+* **React Datepicker** (date input validation)
+
+---
+
+## Deployment Notes
+
+* Hosted on Firebase
+* Firebase config keys secured using `.env.local` file
+
+
